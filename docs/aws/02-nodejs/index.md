@@ -218,7 +218,7 @@ Node.js 標準の `readline` という機能でも、テキストファイルを
 
 ### 演習②: Node.js で CSV を一括登録する
 
-Node.js スクリプトを作成し、CSV ファイルを読み込んで kintone に一括登録する処理を実装する（[アプリ作成と CSV の読み込み](../../basic/01-introduction/index.md)の CSV インポートを、プログラムで再現するイメージ）。
+Node.js スクリプトを作成し、CSV ファイルを読み込んで kintone に一括登録する処理を実装する（[アプリ作成と CSV の読み込み](../../basic/03-introduction/index.md)の CSV インポートを、プログラムで再現するイメージ）。
 
 1. 作業用フォルダを VS Code で開き、ターミナルで `npm init -y` と `npm install csv-parse` を実行する（講義②の3）。
 2. 同じフォルダに、`.env`（講義①の1の形で、自分のサブドメイン・アプリ ID・[REST API](../01-rest-api/index.md)で発行したレコード追加権限のある API トークンを書く）と、以下の `items.csv`・`import.js` を作成する。
@@ -287,7 +287,7 @@ main();
 `import.js` を、講義②の5の方法（1行ずつ読む）に書き換えます。1行読むたびに `records` に追加し、100件たまったら登録して `records` を空に戻します。最後に、100件に満たずに残った分も登録します。こうすると、100件を超える CSV でも登録できます。
 
 - `fetch` で登録する部分は、`addRecords(records)` という関数にまとめておくと、2か所から呼び出せます。
-- 動作確認には、[アプリ作成と CSV の読み込み](../../basic/01-introduction/index.md)で使った <Download href="/kintone/materials/equipment-import.csv">equipment-import.csv</Download>（100件）の最後に数行足して、100件を超えるようにしたファイルが使えます。この CSV には「管理番号」などほかの列もありますが、`columns: true` なので、`row.備品名`・`row.カテゴリ`・`row.状態` だけを取り出せば、そのまま使えます。
+- 動作確認には、[アプリ作成と CSV の読み込み](../../basic/03-introduction/index.md)で使った <Download href="/kintone/materials/equipment-import.csv">equipment-import.csv</Download>（100件）の最後に数行足して、100件を超えるようにしたファイルが使えます。この CSV には「管理番号」などほかの列もありますが、`columns: true` なので、`row.備品名`・`row.カテゴリ`・`row.状態` だけを取り出せば、そのまま使えます。
 
 ```js
 const fs = require('fs');

@@ -10,7 +10,7 @@ sidebar_position: 4
 
 この編の一番の特徴は、**AWS のサービス（Lambda、API Gateway、EventBridge など）と kintone を実際に連携させる**ことです。「ノーコードで作ったアプリ」と「クラウドのサービス」がつながる体験を通して、システム間連携の考え方を身につけます。
 
-AWS は初学者を想定しています。[AWS・Slack の準備](./03-setup/index.md)で Slack と AWS Academy Learner Lab を準備し、[Lambda・Webhook・Slack 通知](./04-lambda-webhook/index.md)で Lambda・API Gateway・Webhook の基礎を扱います。最後の[アプリ拡張課題](./07-app-extension/index.md)では、[アプリ作成課題](../basic/12-app-assignment/index.md)で作った自分のアプリを、[JavaScript カスタマイズ編](../javascript/index.md)とこの編で学んだことを使って拡張し、レポートにまとめます。
+AWS は初学者を想定しています。[AWS・Slack の準備](./03-setup/index.md)で Slack と AWS Academy Learner Lab を準備し、[Lambda・Webhook・Slack 通知](./04-lambda-webhook/index.md)で Lambda・API Gateway・Webhook の基礎を扱います。最後の[アプリ拡張課題](./07-app-extension/index.md)では、[アプリ作成課題](../basic/14-app-assignment/index.md)で作った自分のアプリを、[JavaScript カスタマイズ編](../javascript/index.md)とこの編で学んだことを使って拡張し、レポートにまとめます。
 
 AWS を使うページでは、[AWS を使うときの共通ルール](./03-setup/index.md#aws-を使うときの共通ルール)を必ず守ってください。
 

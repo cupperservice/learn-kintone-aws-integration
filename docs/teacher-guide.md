@@ -31,32 +31,33 @@ title: 教員向け導入ガイド
 
 | 編 | ページ | 前提（先に終えておくページ） |
 |---|---|---|
-| 基本機能編 | [ノーコード・ローコードとは](./basic/00-no-code-low-code/index.md) | なし |
-| 基本機能編 | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) | なし |
-| 基本機能編 | [ビュー・グラフ](./basic/02-views-and-graphs/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
-| 基本機能編 | [通知・リマインダー](./basic/03-reminders/index.md) | [ビュー・グラフ](./basic/02-views-and-graphs/index.md) |
-| 基本機能編 | [アクセス権](./basic/04-permissions/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md)<br />[ビュー・グラフ](./basic/02-views-and-graphs/index.md) |
-| 基本機能編 | [プロセス管理](./basic/05-process-management/index.md) | [アクセス権](./basic/04-permissions/index.md)<br />[ビュー・グラフ](./basic/02-views-and-graphs/index.md)・[通知・リマインダー](./basic/03-reminders/index.md) |
-| 基本機能編 | [ルックアップ・関連レコード](./basic/06-lookup/index.md) | [プロセス管理](./basic/05-process-management/index.md)<br />[アクセス権](./basic/04-permissions/index.md) |
-| 基本機能編 | [アプリアクション](./basic/07-app-actions/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
-| 基本機能編 | [カテゴリー](./basic/08-categories/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
-| 基本機能編 | [テーブル](./basic/09-tables/index.md) | [アプリアクション](./basic/07-app-actions/index.md)<br />（望ましい）[ルックアップ・関連レコード](./basic/06-lookup/index.md) |
-| 基本機能編 | [計算フィールド](./basic/10-calculated-fields/index.md) | [テーブル](./basic/09-tables/index.md) |
-| 基本機能編 | [データの作り直し](./basic/11-data-rebuild/index.md) | [計算フィールド](./basic/10-calculated-fields/index.md)<br />[プロセス管理](./basic/05-process-management/index.md)・[ルックアップ・関連レコード](./basic/06-lookup/index.md) |
-| 基本機能編 | [アプリ作成課題](./basic/12-app-assignment/index.md) | 必須課題：[アプリ作成と CSV の読み込み](./basic/01-introduction/index.md)・[ビュー・グラフ](./basic/02-views-and-graphs/index.md)・[プロセス管理](./basic/05-process-management/index.md) |
-| JavaScript カスタマイズ編 | [開発者ツールと VS Code](./javascript/01-setup/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
+| 基本機能編 | [ノーコード・ローコードとは](./basic/01-no-code-low-code/index.md) | なし |
+| 基本機能編 | [kintone の基本（スペース・アプリ・レコード）](./basic/02-kintone-basics/index.md) | なし |
+| 基本機能編 | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md) | [kintone の基本（スペース・アプリ・レコード）](./basic/02-kintone-basics/index.md) |
+| 基本機能編 | [ビュー・グラフ](./basic/04-views-and-graphs/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md) |
+| 基本機能編 | [通知・リマインダー](./basic/05-reminders/index.md) | [ビュー・グラフ](./basic/04-views-and-graphs/index.md) |
+| 基本機能編 | [アクセス権](./basic/06-permissions/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)<br />[ビュー・グラフ](./basic/04-views-and-graphs/index.md) |
+| 基本機能編 | [プロセス管理](./basic/07-process-management/index.md) | [アクセス権](./basic/06-permissions/index.md)<br />[ビュー・グラフ](./basic/04-views-and-graphs/index.md)・[通知・リマインダー](./basic/05-reminders/index.md) |
+| 基本機能編 | [ルックアップ・関連レコード](./basic/08-lookup/index.md) | [プロセス管理](./basic/07-process-management/index.md)<br />[アクセス権](./basic/06-permissions/index.md) |
+| 基本機能編 | [アプリアクション](./basic/09-app-actions/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md) |
+| 基本機能編 | [カテゴリー](./basic/10-categories/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md) |
+| 基本機能編 | [テーブル](./basic/11-tables/index.md) | [アプリアクション](./basic/09-app-actions/index.md)<br />（望ましい）[ルックアップ・関連レコード](./basic/08-lookup/index.md) |
+| 基本機能編 | [計算フィールド](./basic/12-calculated-fields/index.md) | [テーブル](./basic/11-tables/index.md) |
+| 基本機能編 | [データの作り直し](./basic/13-data-rebuild/index.md) | [計算フィールド](./basic/12-calculated-fields/index.md)<br />[プロセス管理](./basic/07-process-management/index.md)・[ルックアップ・関連レコード](./basic/08-lookup/index.md) |
+| 基本機能編 | [アプリ作成課題](./basic/14-app-assignment/index.md) | 必須課題：[アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)・[ビュー・グラフ](./basic/04-views-and-graphs/index.md)・[プロセス管理](./basic/07-process-management/index.md) |
+| JavaScript カスタマイズ編 | [開発者ツールと VS Code](./javascript/01-setup/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md) |
 | JavaScript カスタマイズ編 | [JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md) | [開発者ツールと VS Code](./javascript/01-setup/index.md) |
 | JavaScript カスタマイズ編 | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) | [JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md) |
-| JavaScript カスタマイズ編 | [カスタマイズ入門（イベント）](./javascript/04-events/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/11-data-rebuild/index.md) |
-| JavaScript カスタマイズ編 | [自動入力・入力チェック](./javascript/05-auto-input/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[プロセス管理](./basic/05-process-management/index.md)<br />[ルックアップ・関連レコード](./basic/06-lookup/index.md)<br />[アクセス権](./basic/04-permissions/index.md) |
-| JavaScript カスタマイズ編 | [UI カスタマイズ](./javascript/06-ui/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[データの作り直し](./basic/11-data-rebuild/index.md) |
-| REST API・AWS連携編 | [REST API](./aws/01-rest-api/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/11-data-rebuild/index.md) |
+| JavaScript カスタマイズ編 | [カスタマイズ入門（イベント）](./javascript/04-events/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/13-data-rebuild/index.md) |
+| JavaScript カスタマイズ編 | [自動入力・入力チェック](./javascript/05-auto-input/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[プロセス管理](./basic/07-process-management/index.md)<br />[ルックアップ・関連レコード](./basic/08-lookup/index.md)<br />[アクセス権](./basic/06-permissions/index.md) |
+| JavaScript カスタマイズ編 | [UI カスタマイズ](./javascript/06-ui/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[データの作り直し](./basic/13-data-rebuild/index.md) |
+| REST API・AWS連携編 | [REST API](./aws/01-rest-api/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/13-data-rebuild/index.md) |
 | REST API・AWS連携編 | [Node.js で一括登録](./aws/02-nodejs/index.md) | [REST API](./aws/01-rest-api/index.md)<br />[JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) |
 | REST API・AWS連携編 | [AWS・Slack の準備](./aws/03-setup/index.md) | なし |
-| REST API・AWS連携編 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) | [REST API](./aws/01-rest-api/index.md)<br />[AWS・Slack の準備](./aws/03-setup/index.md)<br />[プロセス管理](./basic/05-process-management/index.md) |
+| REST API・AWS連携編 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) | [REST API](./aws/01-rest-api/index.md)<br />[AWS・Slack の準備](./aws/03-setup/index.md)<br />[プロセス管理](./basic/07-process-management/index.md) |
 | REST API・AWS連携編 | [定期実行](./aws/05-scheduled/index.md) | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md)<br />[REST API](./aws/01-rest-api/index.md) |
 | REST API・AWS連携編 | [外部データ連携](./aws/06-pipeline/index.md) | [定期実行](./aws/05-scheduled/index.md)<br />[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
-| REST API・AWS連携編 | [アプリ拡張課題](./aws/07-app-extension/index.md) | [アプリ作成課題](./basic/12-app-assignment/index.md)<br />必須1：[自動入力・入力チェック](./javascript/05-auto-input/index.md)<br />必須2：[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
+| REST API・AWS連携編 | [アプリ拡張課題](./aws/07-app-extension/index.md) | [アプリ作成課題](./basic/14-app-assignment/index.md)<br />必須1：[自動入力・入力チェック](./javascript/05-auto-input/index.md)<br />必須2：[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
 | ハッカソン編 | [チームづくり](./hackathon/01-team-building/index.md) | [基本機能編](./basic/index.md)<br />（望ましい）[JavaScript カスタマイズ編](./javascript/index.md)・[REST API・AWS連携編](./aws/index.md) |
 | ハッカソン編 | [企画](./hackathon/02-planning/index.md) | [チームづくり](./hackathon/01-team-building/index.md) |
 | ハッカソン編 | [設計](./hackathon/03-design/index.md) | [企画](./hackathon/02-planning/index.md) |
@@ -79,9 +80,9 @@ title: 教員向け導入ガイド
 
 | コマ | 扱うページ |
 |---|---|
-| 1〜7 | 基本機能編：[ノーコード・ローコードとは](./basic/00-no-code-low-code/index.md)〜[カテゴリー](./basic/08-categories/index.md)（合わせて7コマほど。1つの回を2コマにまたがって進めることがある） |
-| 8 | 基本機能編：[テーブル](./basic/09-tables/index.md)・[計算フィールド](./basic/10-calculated-fields/index.md)・[データの作り直し](./basic/11-data-rebuild/index.md) |
-| 9〜10 | 基本機能編：[アプリ作成課題](./basic/12-app-assignment/index.md)（1コマ目にステップ1、2コマ目にステップ2） |
+| 1〜7 | 基本機能編：[ノーコード・ローコードとは](./basic/01-no-code-low-code/index.md)〜[カテゴリー](./basic/10-categories/index.md)（合わせて7コマほど。1つの回を2コマにまたがって進めることがある） |
+| 8 | 基本機能編：[テーブル](./basic/11-tables/index.md)・[計算フィールド](./basic/12-calculated-fields/index.md)・[データの作り直し](./basic/13-data-rebuild/index.md) |
+| 9〜10 | 基本機能編：[アプリ作成課題](./basic/14-app-assignment/index.md)（1コマ目にステップ1、2コマ目にステップ2） |
 | 11 | [開発者ツールと VS Code](./javascript/01-setup/index.md)・[JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md)、[Node.js で一括登録](./aws/02-nodejs/index.md)の演習①（Node.js の準備）、[AWS・Slack の準備](./aws/03-setup/index.md) |
 | 12 | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) |
 | 13 | [カスタマイズ入門（イベント）](./javascript/04-events/index.md) |
@@ -107,7 +108,7 @@ title: 教員向け導入ガイド
 | 評価対象 | 内容 |
 |---|---|
 | 毎回の提出物 | 発表の回を除く各回で、演習の「成果物」と、それについての「レポート」を<SubmissionApp />に提出させる。完了条件を満たしているか、レポートで作ったもの・工夫・つまずきを自分の言葉で説明できているかを確認する（[提出物とレポートの書き方](./report.md)・[レポートの評価の教員向けメモ](./report-teacher-notes.md)） |
-| 基本機能編のまとめ | [アプリ作成課題](./basic/12-app-assignment/index.md)で、自分で決めた題材のアプリを新しく作り、その成果物とレポートを提出させる |
+| 基本機能編のまとめ | [アプリ作成課題](./basic/14-app-assignment/index.md)で、自分で決めた題材のアプリを新しく作り、その成果物とレポートを提出させる |
 | JavaScript カスタマイズ編・REST API・AWS連携編のまとめ | [アプリ拡張課題](./aws/07-app-extension/index.md)で、アプリ作成課題で作ったアプリを拡張し、その成果物とレポートを提出させる |
 | 発表 | ハッカソン編の[最終発表](./hackathon/06-final-presentation/index.md) |
 | ハッカソンでの個人貢献 | 各回のレポート（自分の担当とやったこと）と、最終発表での担当部分の説明 |
@@ -117,9 +118,9 @@ title: 教員向け導入ガイド
 ### 基本機能編の開始前
 
 - [ ] 授業専用の kintone 環境を用意し、受講者全員のアカウントを作ってシステム管理者権限を付与する
-- [ ] 課題提出アプリを作る。フィールドの例は[アプリ作成と CSV の読み込みの教員向けメモ](./basic/01-introduction/teacher-notes.md)を参照。全編で使うので、最初の授業までに作っておく（課題提出アプリを使わない場合は不要）
+- [ ] 課題提出アプリを作る。フィールドの例は[アプリ作成と CSV の読み込みの教員向けメモ](./basic/03-introduction/teacher-notes.md)を参照。全編で使うので、最初の授業までに作っておく（課題提出アプリを使わない場合は不要）
 - [ ] `site.config.js` に課題提出アプリの URL（`submissionAppUrl`）と kintone のサブドメイン（`kintoneSubdomain`）を設定する（自校用のサイトを公開する場合）
-- [ ] [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md)の配布物（備品台帳の xlsx・失敗例の CSV）を `docs/basic/01-introduction/materials/` のスクリプトで作る
+- [ ] [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)の配布物（備品台帳の xlsx・失敗例の CSV）を `docs/basic/03-introduction/materials/` のスクリプトで作る
 
 ### JavaScript カスタマイズ編・REST API・AWS連携編の開始前
 

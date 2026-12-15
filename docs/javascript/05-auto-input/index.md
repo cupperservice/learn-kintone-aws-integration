@@ -3,9 +3,9 @@
 :::info[前提]
 
 - [カスタマイズ入門（イベント）](../04-events/index.md) を終えていること（`customize.js` とイベント）
-- [プロセス管理](../../basic/05-process-management/index.md) を終えていること（「申請する」「貸し出す」のアクション）
-- [ルックアップ・関連レコード](../../basic/06-lookup/index.md) を終えていること（「貸出者」フィールド）
-- [アクセス権](../../basic/04-permissions/index.md) を終えていること（フィールドのアクセス権）
+- [プロセス管理](../../basic/07-process-management/index.md) を終えていること（「申請する」「貸し出す」のアクション）
+- [ルックアップ・関連レコード](../../basic/08-lookup/index.md) を終えていること（「貸出者」フィールド）
+- [アクセス権](../../basic/06-permissions/index.md) を終えていること（フィールドのアクセス権）
 
 :::
 
@@ -90,7 +90,7 @@ kintone.events.on('app.record.detail.process.proceed', (event) => {
 
 ## 演習内容
 
-基本機能編の[プロセス管理](../../basic/05-process-management/index.md)では、「貸出者（借りる人）が空のまま申請された場合は、管理者役が却下する」という運用で補いました。ノーコードの設定では防げなかったこの問題を、JavaScript で防ぎます。あわせて、「貸し出す」を押した日を自動で記録します。
+基本機能編の[プロセス管理](../../basic/07-process-management/index.md)では、「貸出者（借りる人）が空のまま申請された場合は、管理者役が却下する」という運用で補いました。ノーコードの設定では防げなかったこの問題を、JavaScript で防ぎます。あわせて、「貸し出す」を押した日を自動で記録します。
 
 ### 課題
 
@@ -100,9 +100,9 @@ kintone.events.on('app.record.detail.process.proceed', (event) => {
 |---|---|---|
 | 貸出日 | 日付 | 「貸し出す」を押したときに JavaScript で自動入力する |
 
-「返却予定日」は[ビュー・グラフ](../../basic/02-views-and-graphs/index.md)で、「貸出者」は[ルックアップ・関連レコード](../../basic/06-lookup/index.md)で追加済みのものを使います。
+「返却予定日」は[ビュー・グラフ](../../basic/04-views-and-graphs/index.md)で、「貸出者」は[ルックアップ・関連レコード](../../basic/08-lookup/index.md)で追加済みのものを使います。
 
-「貸出日」にも、[アクセス権](../../basic/04-permissions/index.md)と同じフィールドのアクセス権（管理者役は閲覧・編集、Everyone は閲覧だけ）を設定します。「貸し出す」を押すのは管理者役なので、JavaScript で値を入れても問題ありません。
+「貸出日」にも、[アクセス権](../../basic/06-permissions/index.md)と同じフィールドのアクセス権（管理者役は閲覧・編集、Everyone は閲覧だけ）を設定します。「貸し出す」を押すのは管理者役なので、JavaScript で値を入れても問題ありません。
 
 #### やること
 
@@ -152,13 +152,13 @@ kintone.events.on('app.record.detail.process.proceed', (event) => {
 
 #### 比べてみよう：計算フィールドで作る場合
 
-「貸出期間」は、[計算フィールド](../../basic/10-calculated-fields/index.md)で使った計算フィールドでも作れます。kintone の計算式では日付を秒の単位で扱うので、1日（86400秒）で割ると日数になります。
+「貸出期間」は、[計算フィールド](../../basic/12-calculated-fields/index.md)で使った計算フィールドでも作れます。kintone の計算式では日付を秒の単位で扱うので、1日（86400秒）で割ると日数になります。
 
 ```
 IF(貸出日 = "", "", (返却予定日 - 貸出日) / 86400)
 ```
 
-どちらでも作れるときは、コードを書かずに済む計算フィールドを選ぶのが基本です。一方、たとえば「返却予定日まであと何日か」は今日の日付が必要なので、計算フィールドでは作れず、JavaScript が必要です（[計算フィールドと JavaScript の比較](../../basic/10-calculated-fields/index.md#計算フィールドと-javascript-の比較)）。余裕があれば、計算フィールド版の「貸出期間（計算）」も追加し、JavaScript 版と同じ日数になるか、いつ値が入るかを比べてみましょう。
+どちらでも作れるときは、コードを書かずに済む計算フィールドを選ぶのが基本です。一方、たとえば「返却予定日まであと何日か」は今日の日付が必要なので、計算フィールドでは作れず、JavaScript が必要です（[計算フィールドと JavaScript の比較](../../basic/12-calculated-fields/index.md#計算フィールドと-javascript-の比較)）。余裕があれば、計算フィールド版の「貸出期間（計算）」も追加し、JavaScript 版と同じ日数になるか、いつ値が入るかを比べてみましょう。
 
 ### 成果物と完了条件
 
