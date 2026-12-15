@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # GitHub Actions（.github/workflows/）
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # npm パッケージ（pnpm-lock.yaml も更新される）
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Docusaurus のパッケージはバージョンをそろえる必要があるので、まとめて更新する
+      docusaurus:
+        patterns: ["@docusaurus/*"]
+      react:
+        patterns: ["react", "react-dom", "@mdx-js/react"]
