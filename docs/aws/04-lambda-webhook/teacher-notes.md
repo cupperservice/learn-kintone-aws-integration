@@ -68,6 +68,8 @@ if (message === '') {
 ```
 
 - 上記のように、想定外の `type` のときは Slack に送らずに終える処理まで書けていれば十分。
+- 雛形の最後の `try`〜`catch` と `sendSlack` は配布済み。わざと環境変数 `SLACK_WEBHOOK_URL` の値の末尾を1文字消して動かし、CloudWatch Logs に「通知に失敗しました（ステータス 4xx）」が出ることを見せると、「`fetch` はエラーでも例外を投げない」「だから `response.ok` を確かめる」が実感できる（見せたあとは値を戻す）。ステータスの番号は Slack の返し方によるので、事前に確かめておく。
+- kintone の Webhook は、送信先がエラーを返しても送り直さない。失敗したかどうかは CloudWatch Logs で確かめる、と説明する。
 - 「貸出可能」には、返却・却下・登録する のどれでも入る。kintone のヘルプでは、ステータスの更新の本文に、押したアクション（`webhook.action.value`）・前のステータス（`webhook.status.value`）・新しいステータス（`webhook.nextStatus.value`）も入ることになっている（事前準備で実際のログを確かめる）。どのアクションで来たかまで分けたい学生には、CloudWatch Logs で本文全体を見て、これを探させる発展として扱う。
 - 発展課題の解答例：`type` で分ける前に `` if (webhook.record.依頼内容) { message = `修理依頼: ${itemName}（${webhook.record.依頼内容.value}）`; } `` のように分岐する。修理依頼アプリには「借りる人」がないので、`webhook.record.借りる人` を読む処理より先に判定する。
 

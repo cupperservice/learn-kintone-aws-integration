@@ -128,17 +128,19 @@ https://weather-forecast.kappa-as.com/api/areas?min=50
 1. 個人スペースに `[出席番号]_天気ログ` アプリを作成し、下記のフィールドを追加する。API トークン（レコード追加権限）も発行する。
 2. 新しい Lambda 関数 `[出席番号]-weather-log` を作成し（実行ロールは `LabRole`）、下の「雛形A」を完成させる。「設定」タブ →「環境変数」に `WEATHER_API_TOKEN`（手順1のトークン）を設定する（[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)の講義③の3）。
 3. まず `fetchWeather` の TODO(A) を完成させ、講義の2のやってみようの要領で、地域名・天気・降水確率が CloudWatch Logs に出ることを確かめる。
-4. 続けて `handler` の TODO を完成させ、「テスト」で実行し、天気ログアプリにレコードが1件登録されることを確認する。
+4. 続けて `handler` の TODO を完成させ、「テスト」で実行し、天気ログアプリにレコードが1件登録されることを確認する。登録されたレコードの4つの項目（日付・地域・天気・降水確率）が、手順3で CloudWatch Logs に出した値と同じになっていることも確かめる。
 5. [定期実行](../05-scheduled/index.md)の演習と同じ手順で EventBridge のトリガーを追加し、スケジュール式を `cron(0 22 * * ? *)`（日本時間の毎朝7時）にする。
 
 #### 追加するフィールド（天気ログアプリ）
 
-| フィールド名 | 型 |
-|---|---|
-| 日付 | 日付 |
-| 地域 | 文字列（1行） |
-| 天気 | 文字列（1行） |
-| 降水確率 | 数値（単位記号に `%` を設定してよい） |
+| フィールド名 | フィールドコード | 型 |
+|---|---|---|
+| 日付 | `日付` | 日付 |
+| 地域 | `地域` | 文字列（1行） |
+| 天気 | `天気` | 文字列（1行） |
+| 降水確率 | `降水確率` | 数値（単位記号に `%` を設定してよい） |
+
+フィールドコードは、表のとおりフィールド名と同じにします。雛形A・B のコードは、このフィールドコード（`日付`・`降水確率` など）で値を書き込んだり読み取ったりするので、違っていると正しく登録・判定できません。
 
 雛形A（記録用の関数）
 
@@ -192,6 +194,7 @@ export const handler = async () => {
   //          ヒント: 「Node.js で一括登録」の import.js と同じ要領。1件なので URL は /k/v1/record.json、本文は { app, record }
   //                  日付は todayInJapan() で作る
   //                  降水確率が取れなかったとき（pop が null）は空にする: 降水確率: { value: pop ?? '' }
+  //                  登録できたかは response.ok で確かめ、false ならエラーにする（fetch はエラーでも例外を投げない）
 };
 ```
 
@@ -202,14 +205,29 @@ export const handler = async () => {
 1. 新しい Lambda 関数 `[出席番号]-weather-notify` を作成し（実行ロールは `LabRole`）、下の「雛形B」を完成させて「Deploy」を押す。「設定」タブ →「環境変数」に、`EQUIPMENT_API_TOKEN`（[定期実行](../05-scheduled/index.md)で発行した、備品貸出管理アプリのレコード閲覧だけのトークン）と `SLACK_WEBHOOK_URL` を設定する。
 2. [Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)の演習③と同じ手順で、API Gateway のトリガー（「HTTP API」、セキュリティは「オープン」）を追加し、エンドポイントの URL をパスまで含めてコピーする。
 3. **天気ログアプリ**に、[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)の講義②の5の手順で Webhook を追加する。Webhook URL は手順2でコピーした URL、通知を送信する条件は「レコードの追加」にする。
-4. 天気ログアプリに、**手で**レコードを追加して確かめる。
-   - 降水確率 `80` のレコードを追加 → Slack に通知が届く
-   - 降水確率 `20` のレコードを追加 → 通知が届かない（CloudWatch Logs で、関数が呼ばれて途中で終わったことを確かめる）
+4. 天気ログアプリに**手で**レコードを追加して、下の「確かめるケース」の表のとおりに動くかを確かめる。通知が届かないケースでは、CloudWatch Logs で、関数が呼ばれたことと、「通知しなかった（理由）」「失敗した」のどちらで終わったかを確かめる。
    - 貸出中の備品にテントやブルーシートがない場合は、`OUTDOOR_ITEMS` を自分の貸出中の備品名（例：`['サッカーボール']`）に書き換えて、通知が届くことを確かめる。
 5. 記録から通知まで、通しで確かめる。
    - 講義の2の `https://weather-forecast.kappa-as.com/api/areas?min=50` で雨の地域を1つ選び、記録用の関数の `CITY_ID` をその地域 ID に変えて「Deploy」→「テスト」で実行する。天気ログに降水確率 50% 以上のレコードが登録され、Webhook で通知用の関数が動いて、Slack に通知が届くことを、2つの関数の CloudWatch Logs で確かめる。
    - 続けて `?max=40` の一覧から地域を1つ選んで同じように実行し、レコードは登録されるが通知は届かないことを確かめる。
 6. 確かめ終わったら、記録用の関数の `CITY_ID` を `'130010'` に戻して「Deploy」を押し、試しに登録・追加した天気ログのレコードを削除する。
+
+#### 確かめるケース
+
+通知が「届く」ことだけでなく、「届かないはずのときに届かない」こと、「失敗したときに、失敗したと分かる」ことも確かめます。ケースごとに、結果と CloudWatch Logs のログを記録しておきます。
+
+| 降水確率 | 貸出中の屋外用品 | 期待する結果 |
+|---|---|---|
+| `80` | 2件 | 2件をまとめて1回通知する |
+| `50` | 1件 | 通知する（`RAIN_POP` ちょうどは「雨」） |
+| `49` | 1件 | 通知しない（理由をログに残す） |
+| `0` | 1件 | 通知しない |
+| 空欄 | 1件 | 通知しない |
+| `80` | 0件（`OUTDOOR_ITEMS` を、貸出中でない備品の名前にする） | 通知しない |
+| `80` | 検索に失敗する（環境変数 `EQUIPMENT_API_TOKEN` の値を1文字変える） | 通知せず、検索の失敗をログに残す |
+| `80` | 1件、Slack への送信に失敗する（環境変数 `SLACK_WEBHOOK_URL` の値を1文字変える） | 送信の失敗をログに残す |
+
+環境変数をわざと変えたケースは、確かめ終わったら必ず元の値に戻します。
 
 雛形B（通知用の関数）
 
@@ -225,8 +243,23 @@ const OUTDOOR_ITEMS = ['テント', 'ブルーシート'];
 // 降水確率（%）がこの値以上なら「雨や雪の予報」とみなす
 const RAIN_POP = 50;
 
+// --- ここから配布済み（「Lambda・Webhook・Slack 通知」の講義③で作った sendSlack と同じ） ---
+const sendSlack = async (text) => {
+  const response = await fetch(SLACK_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  if (!response.ok) {
+    throw new Error(`Slack への送信に失敗しました（ステータス ${response.status}）`);
+  }
+};
+// --- ここまで配布済み ---
+
 export const handler = async (event) => {
-  // TODO: 全体を try/catch で囲み、失敗したら console.error でエラー内容をログに出す
+  // TODO: 全体を try/catch で囲み、失敗したら console.error でエラー内容をログに出して
+  //       return { statusCode: 500, body: 'error' }; で終える
+  //       （通知した・通知しなかった・失敗した、がログで見分けられるようにする）
 
   // 届いた本文（文字列）を取り出す（「Lambda・Webhook・Slack 通知」の演習②と同じ）
   const bodyText = event.isBase64Encoded
@@ -243,16 +276,18 @@ export const handler = async (event) => {
   const date = webhook.record.日付.value;
   const popText = webhook.record.降水確率.value;
 
-  // TODO(1): popText が空（''）、または Number(popText) が RAIN_POP より小さければ、
-  //          Slack に送らずに return { statusCode: 200, body: 'skip' }; で終える
+  // TODO(1): popText が空（''）か、数として読めない（Number(popText) が NaN）か、RAIN_POP より小さければ、
+  //          理由を console.log してから、Slack に送らずに return { statusCode: 200, body: 'skip' }; で終える
+  //          ヒント: 数として読めるかは Number.isNaN(Number(popText)) で確かめる
 
   // TODO(2): 備品貸出管理アプリから、OUTDOOR_ITEMS のどれかで、ステータスが「貸出中」のレコードを検索する
   //          ヒント: 「定期実行」の演習と同じ要領。クエリは 備品名 in ("テント", "ブルーシート") and ステータス in ("貸出中")
   //                  OUTDOOR_ITEMS から "テント", "ブルーシート" の部分を作るには map と join を使う
+  //                  検索できたかは response.ok で確かめ、false ならエラーにする（「0件」と区別する）
 
-  // TODO(3): 見つかった備品が1件以上あれば、Slack に
+  // TODO(3): 見つかった備品が1件以上あれば、sendSlack で Slack に
   //          「2026-12-01 は雨や雪の予報です（降水確率 60%）。貸出中の屋外用品: テント（山田 花子さん）、ブルーシート（…）」のように送る
-  //          借りている人の表示名は record.借りる人.value[0]?.name。0件のときは送らない
+  //          借りている人の表示名は record.借りる人.value[0]?.name。0件のときは送らない（理由を console.log する）
 
   return { statusCode: 200, body: 'ok' };
 };

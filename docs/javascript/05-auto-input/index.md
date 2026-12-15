@@ -96,9 +96,9 @@ kintone.events.on('app.record.detail.process.proceed', (event) => {
 
 #### 追加するフィールド
 
-| フィールド名 | 型 | 設定 |
-|---|---|---|
-| 貸出日 | 日付 | 「貸し出す」を押したときに JavaScript で自動入力する |
+| フィールド名 | フィールドコード | 型 | 設定 |
+|---|---|---|---|
+| 貸出日 | `貸出日` | 日付 | 「貸し出す」を押したときに JavaScript で自動入力する |
 
 「返却予定日」は[ビュー・グラフ](../../basic/04-views-and-graphs/index.md)で、「貸出者」は[ルックアップ・関連レコード](../../basic/08-lookup/index.md)で追加済みのものを使います。
 

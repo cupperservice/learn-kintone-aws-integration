@@ -24,7 +24,7 @@ title: 教員向けメモ：外部データ連携
 |---|---|
 | パイプラインの講義 | REST API・Lambda・EventBridge・Webhook・エラーハンドリングの復習と、演習で作るパイプライン全体像を図示する。記録用の関数（EventBridge が毎朝起動 → 天気予報 API → 天気ログに記録）と通知用の関数（天気ログの Webhook → API Gateway →（降水確率が高ければ）備品貸出管理を検索 → Slack）の2つに分け、天気ログがその間をつなぐことを強調する。授業用の天気予報 API を使う理由（本物の天気では雨の日を試せない）と、本家と同じ形なので URL を変えれば本物で動くことを伝える。ブラウザで `/api/forecast/city/130010` を開き、`location.city`・`forecasts[0].telop`・`forecasts[0].chanceOfRain` を一緒にたどる。降水確率は `'--%'` を除いて `parseInt` し、最大値を取る手順（学生ページの表）を説明する（コードは TODO(A) で学生が書く）。最後に `/api/areas?min=50` で雨の地域を探せることを見せる |
 | 演習の前半（記録用の関数） | 天気ログアプリを作り、記録用の関数を「テスト」で動かしてレコードが1件入るところまで。EventBridge のトリガーも付けさせる |
-| 演習の後半（通知用の関数） | 通知用の関数・API Gateway・天気ログの Webhook を設定し、天気ログに**手で**降水確率 80／20 のレコードを追加して、通知が届く／届かないことを確かめさせる。次に `/api/areas?min=50` の地域を `CITY_ID` にして記録用の関数を「テスト」で動かし、記録 → Webhook → 通知が自動でつながることを2つの関数の CloudWatch Logs で確かめさせる。`?max=40` の地域でも動かし、通知が届かないことも見せる |
+| 演習の後半（通知用の関数） | 通知用の関数・API Gateway・天気ログの Webhook を設定し、天気ログに**手で**レコードを追加して、学生ページの「確かめるケース」の表のとおりに動くかを確かめさせる（境目の 50／49、空欄、0件、検索や送信の失敗）。次に `/api/areas?min=50` の地域を `CITY_ID` にして記録用の関数を「テスト」で動かし、記録 → Webhook → 通知が自動でつながることを2つの関数の CloudWatch Logs で確かめさせる。`?max=40` の地域でも動かし、通知が届かないことも見せる |
 | 終了前 | 全員の画面で、記録用の関数のスケジュール式が `cron(0 22 * * ? *)` に戻っているか、記録用の関数の `CITY_ID` を `'130010'` に戻したか、試しに登録・追加した天気ログのレコードを消したかを確認する |
 
 ### 解答例
@@ -65,10 +65,13 @@ export const handler = async () => {
       }),
     });
     if (!added.ok) {
-      console.error('天気ログへの登録に失敗しました:', await added.json());
+      const result = await added.json();
+      throw new Error(`天気ログへの登録に失敗しました（ステータス ${added.status}）: ${result.message}`);
     }
+    console.log('天気ログに登録しました:', area, weather, pop);
   } catch (error) {
-    console.error('天気の記録に失敗しました:', error);
+    console.error('天気の記録に失敗しました:', error.message);
+    throw error; // 失敗を Lambda にも伝え、実行結果を「失敗」にする
   }
 };
 ```
@@ -84,14 +87,21 @@ export const handler = async (event) => {
     const webhook = JSON.parse(bodyText);
 
     if (webhook.type !== 'ADD_RECORD') {
+      console.log('通知なし: レコードの追加ではない', webhook.type);
       return { statusCode: 200, body: 'skip' };
     }
 
     const date = webhook.record.日付.value;
     const popText = webhook.record.降水確率.value;
+    const pop = Number(popText);
 
-    // (1) 降水確率が低い（または空）なら終える
-    if (popText === '' || Number(popText) < RAIN_POP) {
+    // (1) 降水確率が空・低いなら終える。数として読めない値は、入力の異常として記録する
+    if (popText !== '' && Number.isNaN(pop)) {
+      console.error('通知なし: 降水確率が数ではない（入力の異常）', date, popText);
+      return { statusCode: 200, body: 'skip' };
+    }
+    if (popText === '' || pop < RAIN_POP) {
+      console.log('通知なし: 降水確率が空か低い', date, popText);
       return { statusCode: 200, body: 'skip' };
     }
 
@@ -103,33 +113,34 @@ export const handler = async (event) => {
       `https://${SUBDOMAIN}.cybozu.com/k/v1/records.json?app=${EQUIPMENT_APP_ID}&query=${encodeURIComponent(query)}`,
       { headers: { 'X-Cybozu-API-Token': EQUIPMENT_API_TOKEN } },
     );
+    const result = await found.json();
     if (!found.ok) {
-      console.error('備品の検索に失敗しました:', await found.json());
-      return { statusCode: 200, body: 'error' };
+      throw new Error(`備品の検索に失敗しました（ステータス ${found.status}）: ${result.message}`);
     }
-    const { records } = await found.json();
-    if (records.length === 0) {
+    if (result.records.length === 0) {
+      console.log('通知なし: 貸出中の屋外用品がない', date);
       return { statusCode: 200, body: 'skip' };
     }
 
     // (3) Slack に知らせる
-    const list = records
+    const list = result.records
       .map((record) => `${record.備品名.value}（${record.借りる人.value[0]?.name ?? '借りる人なし'}さん）`)
       .join('、');
-    await fetch(SLACK_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: `${date} は雨や雪の予報です（降水確率 ${popText}%）。貸出中の屋外用品: ${list}` }),
-    });
+    const message = `${date} は雨や雪の予報です（降水確率 ${popText}%）。貸出中の屋外用品: ${list}`;
+    await sendSlack(message);
+    console.log('通知しました:', message);
+    return { statusCode: 200, body: 'ok' };
   } catch (error) {
-    console.error('通知に失敗しました:', error);
+    console.error('通知の処理に失敗しました:', error.message);
+    return { statusCode: 500, body: 'error' };
   }
-  return { statusCode: 200, body: 'ok' };
 };
 ```
 
 - GET のリクエストに `Content-Type: application/json` を付けると、本文が空のため kintone がエラーを返す。[定期実行](../05-scheduled/index.md)の雛形のように GET には付けない、という点は学生もつまずきやすいので、エラーが出たらまずヘッダーを確認させる。
-- 通知用の関数は、失敗しても `statusCode: 200` を返している。kintone の Webhook はエラーが返っても送り直さないので、失敗は CloudWatch Logs で確かめる、と説明する。
+- 通知用の関数は、「通知した」「通知しなかった（理由つき）」「失敗した」を、CloudWatch Logs で見分けられるようにしている。失敗したときは `statusCode: 500` を返すが、kintone の Webhook はエラーが返っても送り直さないので、失敗は CloudWatch Logs で確かめる、と説明する。「Webhook を受け取れたか」と「通知の処理が成功したか」は別のこと、という点も伝える。
+- 降水確率の判定で `Number.isNaN` を確かめているのは、数として読めない値（テストイベントで `"abc"` を送った場合など）が来ると、`Number(popText)` が `NaN` になり、`NaN < 50` が `false` になって「雨」と判定されてしまうため。
+- 記録用の関数の `catch` は、ログを出したあと `throw error` で失敗を Lambda に伝えている。これで Lambda の実行結果も「失敗」になる。EventBridge から呼ばれた関数は、失敗すると Lambda が自動でやり直すことがある（[定期実行の教員向けメモ](../05-scheduled/teacher-notes.md)参照）。
 
 ### 話す際のポイント
 

@@ -86,6 +86,18 @@ const APP_ID = <アプリID>;
 const API_TOKEN = process.env.API_TOKEN; // 手順1で発行した、レコード閲覧だけのトークン（環境変数）
 const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
 
+// 「Lambda・Webhook・Slack 通知」の講義③で作った sendSlack と同じ
+const sendSlack = async (text) => {
+  const response = await fetch(SLACK_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  if (!response.ok) {
+    throw new Error(`Slack への送信に失敗しました（ステータス ${response.status}）`);
+  }
+};
+
 export const handler = async () => {
   // 貸出中で、返却予定日が今日から3日後以前のレコードを探す
   // 何も指定しないと100件までしか返らない。100件を超えそうなときは、最後に「 limit 500」を付ける
@@ -97,19 +109,22 @@ export const handler = async () => {
     headers: { 'X-Cybozu-API-Token': API_TOKEN },
   });
   const result = await response.json();
+  if (!response.ok) {
+    // 検索に失敗したときは、「0件」と区別するために、通知せずにエラーで終える
+    throw new Error(`kintone の検索に失敗しました（ステータス ${response.status}）: ${result.message}`);
+  }
 
   // TODO: result.records から備品名を取り出し、
   //       「返却期限が近い備品: N 件（サッカーボール、トランペット）」のようなメッセージを作る
   //       0 件のときは「返却期限が近い備品はありません」にする
   let message = '';
 
-  await fetch(SLACK_WEBHOOK_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: message }),
-  });
+  await sendSlack(message);
+  console.log('通知しました:', message);
 };
 ```
+
+**「失敗」と「0件」を分ける**：検索に失敗したのに「返却期限が近い備品はありません」と送ってしまうと、本当は期限が近い備品があっても見落とします。そのため雛形では、`response.ok` が `false` のときは通知せずにエラーで終え、CloudWatch Logs に失敗の記録を残します。
 
 ### 終了前チェック
 

@@ -214,15 +214,28 @@ Slack の **Incoming Webhooks** は、決められた URL に JSON を送るだ�
 ```js
 const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL; // 環境変数から読む（3）
 
-export const handler = async () => {
-  await fetch(SLACK_WEBHOOK_URL, {
+// Slack に送る。送れなかったとき（HTTP のステータスが 200 番台でないとき）はエラーにする
+const sendSlack = async (text) => {
+  const response = await fetch(SLACK_WEBHOOK_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: 'Lambda から送ったテストです' }),
+    body: JSON.stringify({ text }),
   });
+  if (!response.ok) {
+    // URL は鍵なので、ログやエラーメッセージに出さない。ステータスだけを出す
+    throw new Error(`Slack への送信に失敗しました（ステータス ${response.status}）`);
+  }
+};
+
+export const handler = async () => {
+  await sendSlack('Lambda から送ったテストです');
   return { statusCode: 200, body: 'ok' };
 };
 ```
+
+**送れたかどうかは、自分で確かめる**：`fetch` は、相手がエラー（`400`・`403`・`404`・`500` など）を返しても、それだけでは例外を投げません。何も確かめないと、送れていないのに処理は成功したように見えてしまいます。そこで、[Node.js で一括登録](../02-nodejs/index.md)で kintone の REST API に使ったのと同じように、`response.ok`（ステータスが 200 番台なら `true`）を確かめ、`false` ならエラーにします。この `sendSlack` は、演習④と、[定期実行](../05-scheduled/index.md)・[外部データ連携](../06-pipeline/index.md)でもそのまま使います。
+
+エラーメッセージには、ステータスなど調べるのに必要なことだけを入れ、Slack の URL や API トークンは入れません。CloudWatch Logs は、あとから人が見るものだからです。
 
 **やってみよう**（演習③のあと、Slack の URL が配られてから行う）：演習①で作った関数に、3の手順で環境変数 `SLACK_WEBHOOK_URL` を設定し、コードを一時的にこの内容に置き換えて「Deploy」→「テスト」で動かす。自分のチャンネルにメッセージが届いたら、コードを演習②・③のものに戻しておく（演習④では、Slack に送る処理を演習②・③のコードに組み込みます）。
 
@@ -248,6 +261,8 @@ const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
 |---|---|
 | `export const handler = async (event) => { …; return 結果; };` | Lambda の関数の形 |
 | `console.log(…)` | CloudWatch Logs に記録する |
+| `console.error(…)` | CloudWatch Logs に、エラーとして記録する |
+| `response.ok` | `fetch` の応答のステータスが 200 番台なら `true`。`fetch` は相手がエラーを返しても例外を投げないので、これで確かめる |
 | 「Deploy」 | 書き換えたコードを反映する |
 | 「テスト」 | テストイベントを `event` として渡して動かす |
 | 「モニタリング」→「CloudWatch Logs を表示」 | 実行の記録を見る |
@@ -333,6 +348,19 @@ Lambda のコードは、演習②で書いたものをそのまま使います�
 // Slack の Incoming Webhook URL（環境変数から読む）
 const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
 
+// Slack に送る。送れなかったとき（HTTP のステータスが 200 番台でないとき）はエラーにする
+const sendSlack = async (text) => {
+  const response = await fetch(SLACK_WEBHOOK_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  if (!response.ok) {
+    // URL は鍵なので、ログやエラーメッセージに出さない。ステータスだけを出す
+    throw new Error(`Slack への送信に失敗しました（ステータス ${response.status}）`);
+  }
+};
+
 export const handler = async (event) => {
   const bodyText = event.isBase64Encoded
     ? Buffer.from(event.body, 'base64').toString('utf-8')
@@ -354,15 +382,19 @@ export const handler = async (event) => {
   //       Slack に送らずに return { statusCode: 200, body: 'skip' }; で終える
   //       （演習③で「レコードの編集」も Webhook の条件にしているので、編集のたびに空のメッセージが届いてしまう）
 
-  await fetch(SLACK_WEBHOOK_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: message }),
-  });
-
-  return { statusCode: 200, body: 'ok' };
+  try {
+    await sendSlack(message);
+    console.log('通知しました:', message);
+    return { statusCode: 200, body: 'ok' };
+  } catch (error) {
+    // 送れなかったことを、ログで分かるようにする
+    console.error('通知に失敗しました:', error.message);
+    return { statusCode: 500, body: 'error' };
+  }
 };
 ```
+
+最後の `try`〜`catch` で、「通知した」「通知に失敗した」が CloudWatch Logs で見分けられるようにしています（「通知しなかった」ときは、その前の `return` で `skip` を返します）。
 
 「返却予定日が近いものを知らせる」通知は、操作ではなく日付がきっかけになるため、Webhook ではできません。[定期実行](../05-scheduled/index.md)で作ります。
 
