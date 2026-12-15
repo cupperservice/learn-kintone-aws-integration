@@ -6,39 +6,129 @@ title: 教員向け導入ガイド
 
 # 教員向け導入ガイド
 
-この教材を自分の授業で使う教員のためのガイドです。このページと各コマの「教員向けメモ」（`teacher-notes.md`）は `draft: true` にしてあるので、`pnpm start` の開発サーバーでは表示されますが、公開サイト（`pnpm build` の出力）には含まれません。GitHub 上で直接読むこともできます。
+この教材を自分の授業で使う教員のためのガイドです。このページと各ページの「教員向けメモ」（`teacher-notes.md`）は `draft: true` にしてあるので、`pnpm start` の開発サーバーでは表示されますが、公開サイト（`pnpm build` の出力）には含まれません。GitHub 上で直接読むこともできます。
 
 ## 授業の前提
 
 | 項目 | 前提 |
 |---|---|
-| 時間 | 90分 × 28コマ（基本機能編 10・カスタマイズ・AWS連携編 9・ハッカソン編 9） |
-| 人数 | 9名程度を想定（ハッカソン編は3人1組）。人数が多い場合の調整は各コマの教員向けメモに書いてある |
+| 人数 | 9名程度を想定（ハッカソン編は3人1組）。人数が多い場合の調整は各ページの教員向けメモに書いてある |
 | 受講者 | JavaScript・AWS ともに初学者でよい |
 | kintone | 授業専用の環境。受講者全員にシステム管理者権限を付与する |
-| AWS | AWS Academy Learner Lab（リージョン `us-east-1`、IAM ロール `LabRole`）。カスタマイズ・AWS連携編コマ7以降で使う |
+| AWS | AWS Academy Learner Lab（リージョン `us-east-1`、IAM ロール `LabRole`）。[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md)以降で使う |
 | PC | Windows。VS Code・nvm for Windows・Node.js をインストールでき、インストールしたものが次の授業でも残ること |
 | 通知先 | Slack（ブラウザ版でよい）。学生1人につき1チャンネル |
 
 学生向けページの手順は、この前提に合わせて書いてあります。前提が違う場合の差し替え方は、下の「前提が違う場合」を参照してください。
+
+## 授業の組み方
+
+教材は、授業の回（コマ）ではなく、テーマごとのページで分けてあります。どのページを何回の授業で扱うか、どこまで扱うかは、授業の回数と受講者に合わせて決めてください。各ページの冒頭の「前提」に、先に終えておくページを書いてあります。
+
+### ページの依存関係
+
+各ページの「前提」をまとめたものです。この関係を崩さなければ、順番を入れ替えたり、一部のページを省いたりできます。基本機能編の後半のページは、自分の備品貸出管理アプリにその前のページで作ったフィールドがあることを前提にしているので、省く場合はフィールドを先に追加させてください。
+
+| 編 | ページ | 前提（先に終えておくページ） |
+|---|---|---|
+| 基本機能編 | [ノーコード・ローコードとは](./basic/00-no-code-low-code/index.md) | なし |
+| 基本機能編 | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) | なし |
+| 基本機能編 | [ビュー・グラフ](./basic/02-views-and-graphs/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
+| 基本機能編 | [通知・リマインダー](./basic/03-reminders/index.md) | [ビュー・グラフ](./basic/02-views-and-graphs/index.md) |
+| 基本機能編 | [アクセス権](./basic/04-permissions/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md)<br />[ビュー・グラフ](./basic/02-views-and-graphs/index.md) |
+| 基本機能編 | [プロセス管理](./basic/05-process-management/index.md) | [アクセス権](./basic/04-permissions/index.md)<br />[ビュー・グラフ](./basic/02-views-and-graphs/index.md)・[通知・リマインダー](./basic/03-reminders/index.md) |
+| 基本機能編 | [ルックアップ・関連レコード](./basic/06-lookup/index.md) | [プロセス管理](./basic/05-process-management/index.md)<br />[アクセス権](./basic/04-permissions/index.md) |
+| 基本機能編 | [アプリアクション](./basic/07-app-actions/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
+| 基本機能編 | [カテゴリー](./basic/08-categories/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
+| 基本機能編 | [テーブル](./basic/09-tables/index.md) | [アプリアクション](./basic/07-app-actions/index.md)<br />（望ましい）[ルックアップ・関連レコード](./basic/06-lookup/index.md) |
+| 基本機能編 | [計算フィールド](./basic/10-calculated-fields/index.md) | [テーブル](./basic/09-tables/index.md) |
+| 基本機能編 | [データの作り直し](./basic/11-data-rebuild/index.md) | [計算フィールド](./basic/10-calculated-fields/index.md)<br />[プロセス管理](./basic/05-process-management/index.md)・[ルックアップ・関連レコード](./basic/06-lookup/index.md) |
+| 基本機能編 | [アプリ作成課題](./basic/12-app-assignment/index.md) | 必須課題：[アプリ作成と CSV の読み込み](./basic/01-introduction/index.md)・[ビュー・グラフ](./basic/02-views-and-graphs/index.md)・[プロセス管理](./basic/05-process-management/index.md) |
+| JavaScript カスタマイズ編 | [開発者ツールと VS Code](./javascript/01-setup/index.md) | [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md) |
+| JavaScript カスタマイズ編 | [JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md) | [開発者ツールと VS Code](./javascript/01-setup/index.md) |
+| JavaScript カスタマイズ編 | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) | [JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md) |
+| JavaScript カスタマイズ編 | [カスタマイズ入門（イベント）](./javascript/04-events/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/11-data-rebuild/index.md) |
+| JavaScript カスタマイズ編 | [自動入力・入力チェック](./javascript/05-auto-input/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[プロセス管理](./basic/05-process-management/index.md)<br />[ルックアップ・関連レコード](./basic/06-lookup/index.md)<br />[アクセス権](./basic/04-permissions/index.md) |
+| JavaScript カスタマイズ編 | [UI カスタマイズ](./javascript/06-ui/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[データの作り直し](./basic/11-data-rebuild/index.md) |
+| REST API・AWS連携編 | [REST API](./aws/01-rest-api/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/11-data-rebuild/index.md) |
+| REST API・AWS連携編 | [Node.js で一括登録](./aws/02-nodejs/index.md) | [REST API](./aws/01-rest-api/index.md)<br />[JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) |
+| REST API・AWS連携編 | [AWS・Slack の準備](./aws/03-setup/index.md) | なし |
+| REST API・AWS連携編 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) | [REST API](./aws/01-rest-api/index.md)<br />[AWS・Slack の準備](./aws/03-setup/index.md)<br />[プロセス管理](./basic/05-process-management/index.md) |
+| REST API・AWS連携編 | [定期実行](./aws/05-scheduled/index.md) | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md)<br />[REST API](./aws/01-rest-api/index.md) |
+| REST API・AWS連携編 | [外部データ連携](./aws/06-pipeline/index.md) | [定期実行](./aws/05-scheduled/index.md)<br />[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
+| REST API・AWS連携編 | [アプリ拡張課題](./aws/07-app-extension/index.md) | [アプリ作成課題](./basic/12-app-assignment/index.md)<br />必須1：[自動入力・入力チェック](./javascript/05-auto-input/index.md)<br />必須2：[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
+| ハッカソン編 | [チームづくり](./hackathon/01-team-building/index.md) | [基本機能編](./basic/index.md)<br />（望ましい）[JavaScript カスタマイズ編](./javascript/index.md)・[REST API・AWS連携編](./aws/index.md) |
+| ハッカソン編 | [企画](./hackathon/02-planning/index.md) | [チームづくり](./hackathon/01-team-building/index.md) |
+| ハッカソン編 | [設計](./hackathon/03-design/index.md) | [企画](./hackathon/02-planning/index.md) |
+| ハッカソン編 | [開発](./hackathon/04-development/index.md) | [設計](./hackathon/03-design/index.md) |
+| ハッカソン編 | [レビューと発表準備](./hackathon/05-review/index.md) | [開発](./hackathon/04-development/index.md) |
+| ハッカソン編 | [最終発表](./hackathon/06-final-presentation/index.md) | [レビューと発表準備](./hackathon/05-review/index.md) |
+
+### 一部だけを使う場合の例
+
+| 使い方 | 扱うページ |
+|---|---|
+| kintone の基本機能だけ | [基本機能編](./basic/index.md) のすべて（短くするなら、アプリアクション・カテゴリーを省き、アプリ作成課題の選択課題を減らす） |
+| JavaScript カスタマイズまで | 基本機能編 → [JavaScript カスタマイズ編](./javascript/index.md)。[アプリ拡張課題](./aws/07-app-extension/index.md) を必須1（JavaScript）だけで行わせてもよい |
+| kintone と AWS の連携が中心 | 基本機能編 → JavaScript カスタマイズ編の基礎（[開発者ツールと VS Code](./javascript/01-setup/index.md)〜[JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)）→ [REST API・AWS連携編](./aws/index.md)。アプリ拡張課題は必須2（AWS）だけで行わせてもよい |
+| ハッカソンだけ | 基本機能編を終えた受講者に、[ハッカソン編](./hackathon/index.md) を行う。開発のスプリントの回数は[開発の教員向けメモ](./hackathon/04-development/teacher-notes.md)を参照 |
+
+### 90分 × 28コマでの割り振り例
+
+90分の授業28回で全ページを扱う場合の例です。1コマに複数のページを入れたり、1ページを2コマに分けたりしています。
+
+| コマ | 扱うページ |
+|---|---|
+| 1〜7 | 基本機能編：[ノーコード・ローコードとは](./basic/00-no-code-low-code/index.md)〜[カテゴリー](./basic/08-categories/index.md)（合わせて7コマほど。1つの回を2コマにまたがって進めることがある） |
+| 8 | 基本機能編：[テーブル](./basic/09-tables/index.md)・[計算フィールド](./basic/10-calculated-fields/index.md)・[データの作り直し](./basic/11-data-rebuild/index.md) |
+| 9〜10 | 基本機能編：[アプリ作成課題](./basic/12-app-assignment/index.md)（1コマ目にステップ1、2コマ目にステップ2） |
+| 11 | [開発者ツールと VS Code](./javascript/01-setup/index.md)・[JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md)、[Node.js で一括登録](./aws/02-nodejs/index.md)の演習①（Node.js の準備）、[AWS・Slack の準備](./aws/03-setup/index.md) |
+| 12 | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) |
+| 13 | [カスタマイズ入門（イベント）](./javascript/04-events/index.md) |
+| 14 | [自動入力・入力チェック](./javascript/05-auto-input/index.md) |
+| 15 | [UI カスタマイズ](./javascript/06-ui/index.md) |
+| 16 | [REST API](./aws/01-rest-api/index.md)・[Node.js で一括登録](./aws/02-nodejs/index.md)（演習②） |
+| 17 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
+| 18 | [定期実行](./aws/05-scheduled/index.md)・[外部データ連携](./aws/06-pipeline/index.md) |
+| 19 | [アプリ拡張課題](./aws/07-app-extension/index.md) |
+| 20 | [チームづくり](./hackathon/01-team-building/index.md) |
+| 21 | [企画](./hackathon/02-planning/index.md) |
+| 22 | [設計](./hackathon/03-design/index.md) |
+| 23〜26 | [開発](./hackathon/04-development/index.md)（1コマ1スプリント。24・25・26コマ目の終わりにチェックポイント） |
+| 27 | [レビューと発表準備](./hackathon/05-review/index.md) |
+| 28 | [最終発表](./hackathon/06-final-presentation/index.md) |
+
+この割り振りでは、毎コマ、そのコマで扱ったページの成果物とレポートを提出させる。アプリ作成課題・アプリ拡張課題では、通常のレポートの代わりに800〜1200字のレポートを書かせる。
+
+### 評価方法の例
+
+上の28コマの割り振りで評価する場合の例です。
+
+| 評価対象 | 内容 |
+|---|---|
+| 毎回の提出物 | 発表の回を除く各回で、演習の「成果物」と、それについての「レポート」を<SubmissionApp />に提出させる。完了条件を満たしているか、レポートで作ったもの・工夫・つまずきを自分の言葉で説明できているかを確認する（[提出物とレポートの書き方](./report.md)・[レポートの評価の教員向けメモ](./report-teacher-notes.md)） |
+| 基本機能編のまとめ | [アプリ作成課題](./basic/12-app-assignment/index.md)で、自分で決めた題材のアプリを新しく作り、その成果物とレポートを提出させる |
+| JavaScript カスタマイズ編・REST API・AWS連携編のまとめ | [アプリ拡張課題](./aws/07-app-extension/index.md)で、アプリ作成課題で作ったアプリを拡張し、その成果物とレポートを提出させる |
+| 発表 | ハッカソン編の[最終発表](./hackathon/06-final-presentation/index.md) |
+| ハッカソンでの個人貢献 | 各回のレポート（自分の担当とやったこと）と、最終発表での担当部分の説明 |
 
 ## 学期前の準備チェックリスト
 
 ### 基本機能編の開始前
 
 - [ ] 授業専用の kintone 環境を用意し、受講者全員のアカウントを作ってシステム管理者権限を付与する
-- [ ] 課題提出アプリを作る。フィールドの例は[基本機能編コマ1の教員向けメモ](./basic-project/01/teacher-notes.md)を参照。全ブロックで使うので、最初の授業までに作っておく
+- [ ] 課題提出アプリを作る。フィールドの例は[アプリ作成と CSV の読み込みの教員向けメモ](./basic/01-introduction/teacher-notes.md)を参照。全編で使うので、最初の授業までに作っておく（課題提出アプリを使わない場合は不要）
 - [ ] `site.config.js` に課題提出アプリの URL（`submissionAppUrl`）と kintone のサブドメイン（`kintoneSubdomain`）を設定する（自校用のサイトを公開する場合）
-- [ ] 基本機能編コマ1の配布物（備品台帳の xlsx・失敗例の CSV）を `docs/basic-project/01/materials/` のスクリプトで作る
+- [ ] [アプリ作成と CSV の読み込み](./basic/01-introduction/index.md)の配布物（備品台帳の xlsx・失敗例の CSV）を `docs/basic/01-introduction/materials/` のスクリプトで作る
 
-### カスタマイズ・AWS連携編の開始前
+### JavaScript カスタマイズ編・REST API・AWS連携編の開始前
 
 - [ ] AWS Academy で Learner Lab のクラスを作り、受講者を登録する
 - [ ] Slack ワークスペースを作り、学生1人につき1チャンネル（`#出席番号-備品通知`）を作る。参加用の招待リンクを用意する。名前と URL を `site.config.js` の `slackWorkspaceName`・`slackWorkspaceUrl` に設定する
-- [ ] 受講者の PC と授業で使うネットワークで、VS Code・nvm for Windows・Node.js のインストールと、app.slack.com・AWS コンソールへのアクセスができることを1台で試す（詳しくは[コマ1の教員向けメモ](./customize-and-aws/01/teacher-notes.md)）
-- [ ] Learner Lab で API Gateway が使えるか、セッション終了中もスケジュール実行が動くかを教員アカウントで確かめる（[コマ7](./customize-and-aws/07/teacher-notes.md)・[コマ8](./customize-and-aws/08/teacher-notes.md)の教員向けメモ）
+- [ ] 受講者の PC と授業で使うネットワークで、VS Code・nvm for Windows・Node.js のインストールと、app.slack.com・AWS コンソールへのアクセスができることを1台で試す（詳しくは[開発者ツールと VS Code](./javascript/01-setup/teacher-notes.md)・[Node.js で一括登録](./aws/02-nodejs/teacher-notes.md)・[AWS・Slack の準備](./aws/03-setup/teacher-notes.md)の教員向けメモ）
+- [ ] Learner Lab で API Gateway が使えるか、セッション終了中もスケジュール実行が動くかを教員アカウントで確かめる（[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/teacher-notes.md)・[定期実行](./aws/05-scheduled/teacher-notes.md)の教員向けメモ）
 
-各コマに固有の準備は、そのコマの教員向けメモの「事前準備」に書いてあります。
+各ページに固有の準備は、そのページの教員向けメモの「事前準備」に書いてあります。
 
 ## site.config.js の設定項目
 
@@ -68,12 +158,12 @@ title: 教員向け導入ガイド
 
 ## 前提が違う場合
 
-- **人数**：ハッカソン編のチーム数や発表時間の調整は、[ハッカソン編コマ1](./hackathon/01/teacher-notes.md)・[コマ8](./hackathon/08/teacher-notes.md)・[コマ9](./hackathon/09/teacher-notes.md)の教員向けメモを参照。
+- **人数**：ハッカソン編のチーム数や発表時間の調整は、[チームづくり](./hackathon/01-team-building/teacher-notes.md)・[レビューと発表準備](./hackathon/05-review/teacher-notes.md)・[最終発表](./hackathon/06-final-presentation/teacher-notes.md)の教員向けメモを参照。
 - **出席番号**：アプリ名やチャンネル名の命名規則に使う「出席番号」は、学籍番号など受講者の間で重複しない番号なら何でもよい。
 - **Mac の PC**：学生向けページは Windows の手順（nvm for Windows・PowerShell・`curl.exe`）で書いてある。Mac の場合は、Node.js は nvm（または公式インストーラー）、ターミナルは標準の「ターミナル」、`curl.exe` は `curl` に読み替える。
-- **Slack 以外のチャットツール**：Microsoft Teams などにも Incoming Webhook に当たる仕組みがあり、Lambda から JSON を POST する流れは同じ。ただし送る JSON の形と、Webhook URL の発行手順が違うので、コマ7・8の雛形を書き換える必要がある。
-- **AWS Academy を使わない場合**：通常の AWS アカウントでも演習はできるが、`LabRole` の代わりに Lambda 用の実行ロールを作り、予算アラートを設定するなど、学生向けページの「AWS を使うコマの共通ルール」を書き換える必要がある。
+- **Slack 以外のチャットツール**：Microsoft Teams などにも Incoming Webhook に当たる仕組みがあり、Lambda から JSON を POST する流れは同じ。ただし送る JSON の形と、Webhook URL の発行手順が違うので、[Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md)・[定期実行](./aws/05-scheduled/index.md)・[外部データ連携](./aws/06-pipeline/index.md)の雛形を書き換える必要がある。
+- **AWS Academy を使わない場合**：通常の AWS アカウントでも演習はできるが、`LabRole` の代わりに Lambda 用の実行ロールを作り、予算アラートを設定するなど、学生向けページの「[AWS を使うときの共通ルール](./aws/03-setup/index.md#aws-を使うときの共通ルール)」を書き換える必要がある。
 
 ## 天気予報 API について
 
-カスタマイズ・AWS連携編コマ8では、授業用の天気予報 API（`https://weather-forecast.kappa-as.com`）を使います。授業の前日と当日の朝に、`/healthz` が `{"status": "ok"}` を返すことを確かめてください。止まっている場合は、JSON の形が同じ本家の天気予報 API（`https://weather.tsukumijima.net/api/forecast/city/`）に差し替えれば、ほかのコードはそのまま動きます。詳しくは[コマ8の教員向けメモ](./customize-and-aws/08/teacher-notes.md)を参照してください。
+[外部データ連携](./aws/06-pipeline/index.md)では、授業用の天気予報 API（`https://weather-forecast.kappa-as.com`）を使います。授業の前日と当日の朝に、`/healthz` が `{"status": "ok"}` を返すことを確かめてください。止まっている場合は、JSON の形が同じ本家の天気予報 API（`https://weather.tsukumijima.net/api/forecast/city/`）に差し替えれば、ほかのコードはそのまま動きます。詳しくは[外部データ連携の教員向けメモ](./aws/06-pipeline/teacher-notes.md)を参照してください。
