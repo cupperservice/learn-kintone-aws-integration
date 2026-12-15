@@ -1,0 +1,49 @@
+{
+  "name": "learn-kintone-aws-integration",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
+  "scripts": {
+    "preinstall": "node scripts/only-pnpm.js",
+    "docusaurus": "docusaurus",
+    "start": "node scripts/only-pnpm.js && docusaurus start",
+    "build": "node scripts/only-pnpm.js && docusaurus build",
+    "swizzle": "docusaurus swizzle",
+    "deploy": "node scripts/only-pnpm.js && docusaurus deploy",
+    "clear": "node scripts/only-pnpm.js && docusaurus clear",
+    "serve": "node scripts/only-pnpm.js && docusaurus serve",
+    "write-translations": "docusaurus write-translations",
+    "write-heading-ids": "docusaurus write-heading-ids"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.1",
+    "@docusaurus/faster": "^3.10.1",
+    "@docusaurus/preset-classic": "3.10.1",
+    "@mdx-js/react": "^3.0.0",
+    "clsx": "^2.0.0",
+    "prism-react-renderer": "^2.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.1",
+    "@docusaurus/types": "3.10.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0",
+    "pnpm": ">=10",
+    "npm": "please-use-pnpm"
+  }
+}
