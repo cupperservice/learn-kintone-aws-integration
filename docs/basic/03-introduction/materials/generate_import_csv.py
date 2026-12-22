@@ -14,12 +14,13 @@
     - 備品名・カテゴリ・状態の表記ゆれ（DIRTY_NAME・DIRTY_CATEGORY・DIRTY_STATUS）
     - 購入日は「2024/1/5」形式（0 を付けない）。数件だけ「2024年1月5日」形式（WAREKI_STYLE_DATES）
     - 貸出中は「○」と「貸出中」が混ざる
+    - 購入金額は「12000」形式。数件だけ「12000円」形式（YEN_SUFFIX_PRICES）
 - 演習用の台帳（学生に配布）: static/kintone/materials/equipment-ledger.xlsx
   演習用 CSV と同じ中身の Excel ファイル。「カテゴリ別集計」シートで、表記ゆれのせいで集計が分かれる様子を見せる。
 - 教員デモ用の台帳: このディレクトリの 備品台帳_FINAL.xlsx・備品台帳_FINAL2_これが最新.xlsx・備品台帳_FINAL2_佐藤修正版.xlsx
   演習用の台帳と同じ中身を、3つのファイル名で保存したもの（「どれが最新か分からない」のデモ用）。
 - 整えた CSV（学生に配布）: static/kintone/materials/equipment-clean.csv
-  「フィールドの型を見直す」で表記をそろえたあとの、期待する値（購入日は 2024-11-18 形式。備品名の誤字も直している）。
+  「フィールドの型を見直す」で表記をそろえたあとの、期待する値（購入日は 2024-11-18 形式、購入金額は数字だけ。備品名の誤字も直している）。
   「フィールドの型を見直す」でうまくいかなかった学生や、「Node.js で一括登録」の動作確認に使う。
 - 保管場所の CSV（「ルックアップ・関連レコード」で学生に配布）: static/kintone/materials/locations.csv
   UTF-8（BOM 付き）。保管場所アプリに読み込む7件。場所名は、演習用 CSV の保管場所と同じ書き方にしている。
@@ -72,7 +73,7 @@ RETURN_DAYS_FROM = -3
 RETURN_DAYS_TO = 21
 
 # 「アプリ作成と CSV の読み込み」の演習①の「追加するフィールド」と同じ順番・同じ名前にする
-HEADERS = ["備品名", "カテゴリ", "管理番号", "購入日", "状態", "保管場所", "貸出中フラグ"]
+HEADERS = ["備品名", "カテゴリ", "管理番号", "購入日", "購入金額", "状態", "保管場所", "貸出中フラグ"]
 
 ROW_COUNT = 100
 
@@ -91,6 +92,19 @@ ITEMS_BY_CATEGORY = {
         "折りたたみ椅子", "長机", "ホワイトボード", "プロジェクター",
         "延長コード", "拡声器", "テント", "ブルーシート", "工具セット", "台車",
     ],
+}
+
+# 品目ごとの購入金額（円）。架空の値。「計算フィールド」のランク（S・A・B・C）が、どれも何件かずつ出るようにしている
+#   備品の総額（購入金額＋付属品の合計金額）: S 100,000以上 / A 30,000以上 / B 10,000以上 / C それ未満
+PRICE_BY_ITEM = {
+    "サッカーボール": 4000, "バスケットボール": 5000, "バレーボール": 4500, "卓球ラケット": 6000,
+    "テニスラケット": 15000, "野球バット": 12000, "グローブ": 18000, "ゼッケン": 3000,
+    "ストップウォッチ": 2500, "縄跳び": 800, "ゴムマット": 25000,
+    "トランペット": 120000, "クラリネット": 110000, "フルート": 90000, "アルトサックス": 180000,
+    "ホルン": 250000, "スネアドラム": 60000, "シンバル": 40000, "譜面台": 3500, "キーボード": 50000,
+    "折りたたみ椅子": 3000, "長机": 15000, "ホワイトボード": 30000, "プロジェクター": 80000,
+    "延長コード": 1500, "拡声器": 12000, "テント": 45000, "ブルーシート": 2000,
+    "工具セット": 8000, "台車": 9800,
 }
 
 STORAGE_BY_CATEGORY = {
@@ -131,7 +145,6 @@ TYPO_FIXES = {
 }
 
 # 「テーブル」の演習の「追加するフィールド」の付属品テーブル: 備品名 → [(付属品名, 数量, 単価)]
-# 付属品の合計金額が5,000円以上（返却時の確認が出る）の備品と、5,000円未満の備品を混ぜている
 ACCESSORIES_BY_ITEM = {
     "テント": [("ペグ", 8, 300), ("ロープ", 4, 500), ("収納袋", 1, 1500)],  # 5,900円
     "プロジェクター": [("電源ケーブル", 1, 1500), ("HDMIケーブル", 1, 2000), ("リモコン", 1, 3000)],  # 6,500円
@@ -167,9 +180,11 @@ DIRTY_STATUS = {
 WAREKI_STYLE_DATES = 5
 # 貸出中の行のうち、「貸出中」と書かれている行の数（残りは「○」）
 ON_LOAN_WRITTEN_OUT = 5
+# 購入金額が「12000円」のように「円」付きで書かれている行の数。ほかの汚れの行選びを変えないよう、別の乱数（DIRTY_SEED + 2）で選ぶ
+YEN_SUFFIX_PRICES = 8
 
 REIMPORT_HEADERS = [
-    "レコードの開始行", "備品名", "カテゴリ", "管理番号", "購入日", "状態", "保管場所",
+    "レコードの開始行", "備品名", "カテゴリ", "管理番号", "購入日", "購入金額", "状態", "保管場所",
     "付属品名", "数量", "単価",
 ]
 
@@ -187,7 +202,9 @@ def build_rows():
         location = random.choice(STORAGE_BY_CATEGORY[category])
         # 紛失している備品は貸出中にしない
         on_loan = "貸出中" if status != "紛失" and random.random() < 0.3 else ""
-        rows.append((name, category, f"EQ-{number:04d}", purchased, status, location, on_loan))
+        # 購入金額は乱数を使わずに品目で決める（ほかの値の乱数の並びを変えないため）
+        price = PRICE_BY_ITEM[TYPO_FIXES.get(name, name)]
+        rows.append((name, category, f"EQ-{number:04d}", purchased, price, status, location, on_loan))
     return rows
 
 
@@ -210,18 +227,18 @@ def make_dirty(rows):
                 dirty[i][1] = variant
     for clean, variants in DIRTY_STATUS.items():
         for variant, count in variants:
-            for i in pick(4, clean, count):
-                dirty[i][4] = variant
+            for i in pick(5, clean, count):
+                dirty[i][5] = variant
 
     wareki = set(rng.sample(range(len(rows)), WAREKI_STYLE_DATES))
     for i, row in enumerate(rows):
         d = row[3]
         dirty[i][3] = f"{d.year}年{d.month}月{d.day}日" if i in wareki else f"{d.year}/{d.month}/{d.day}"
 
-    on_loan_rows = [i for i, row in enumerate(rows) if row[6]]
+    on_loan_rows = [i for i, row in enumerate(rows) if row[7]]
     written_out = set(rng.sample(on_loan_rows, ON_LOAN_WRITTEN_OUT))
     for i in on_loan_rows:
-        dirty[i][6] = "貸出中" if i in written_out else "○"
+        dirty[i][7] = "貸出中" if i in written_out else "○"
 
     name_rng = random.Random(DIRTY_SEED + 1)
     for clean, variants in DIRTY_NAME.items():
@@ -230,6 +247,10 @@ def make_dirty(rows):
             assert len(candidates) >= count, f"{clean} の行が足りない"
             for i in name_rng.sample(candidates, count):
                 dirty[i][0] = variant
+
+    price_rng = random.Random(DIRTY_SEED + 2)
+    for i in price_rng.sample(range(len(rows)), YEN_SUFFIX_PRICES):
+        dirty[i][4] = f"{rows[i][4]}円"
     return [tuple(row) for row in dirty]
 
 
@@ -306,8 +327,8 @@ def write_csv(path, rows, encoding, format_date):
     with open(path, "w", encoding=encoding, newline="") as f:
         writer = csv.writer(f)
         writer.writerow(HEADERS)
-        for name, category, number, purchased, status, location, on_loan in rows:
-            writer.writerow([name, category, number, format_date(purchased), status, location, on_loan])
+        for name, category, number, purchased, price, status, location, on_loan in rows:
+            writer.writerow([name, category, number, format_date(purchased), price, status, location, on_loan])
     print(f"生成しました: {path}")
 
 
@@ -318,7 +339,7 @@ def write_return_dates_csv(rows, lesson_date):
     with open(RETURN_DATES_CSV, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["管理番号", "返却予定日"])
-        for _name, _category, number, _purchased, _status, _location, on_loan in rows:
+        for _name, _category, number, _purchased, _price, _status, _location, on_loan in rows:
             if on_loan:
                 due = lesson_date + timedelta(days=rng.randint(RETURN_DAYS_FROM, RETURN_DAYS_TO))
                 writer.writerow([number, due.isoformat()])
@@ -330,9 +351,9 @@ def write_reimport_csv(rows):
     with open(REIMPORT_CSV, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(REIMPORT_HEADERS)
-        for name, category, number, purchased, status, location, _on_loan in rows:
+        for name, category, number, purchased, price, status, location, _on_loan in rows:
             name = TYPO_FIXES.get(name, name)
-            record = ["*", name, category, number, purchased.isoformat(), status, location]
+            record = ["*", name, category, number, purchased.isoformat(), price, status, location]
             accessories = ACCESSORIES_BY_ITEM.get(name)
             if not accessories:
                 # テーブルの列がすべて空だと行のないレコードとして読み込まれ、
