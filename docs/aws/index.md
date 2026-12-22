@@ -23,8 +23,8 @@ AWS を使うページでは、[AWS を使うときの共通ルール](./03-setu
 | ほかのフィールドの値から計算して表示したい | 計算フィールド | [計算フィールド](../basic/13-calculated-fields/index.md) |
 | 申請・承認のように、状態と担当者を順に進めたい | プロセス管理 | [プロセス管理](../basic/09-process-management/index.md) |
 | 期限が近づいたら、kintone の中で知らせたい | 通知・リマインダー | [通知・リマインダー](../basic/07-reminders/index.md) |
-| 入力中に値を自動で入れたい・保存前に入力をチェックしたい | JavaScript カスタマイズ | [自動入力・入力チェック](../javascript/05-auto-input/index.md) |
-| 画面にボタンや表示を足したい | JavaScript カスタマイズ | [UI カスタマイズ](../javascript/06-ui/index.md) |
+| 入力中に値を自動で入れたい・保存前に入力をチェックしたい | JavaScript カスタマイズ | [自動入力・入力チェック](../javascript/02-auto-input/index.md) |
+| 画面にボタンや表示を足したい | JavaScript カスタマイズ | [UI カスタマイズ](../javascript/03-ui/index.md) |
 | kintone の外のプログラムから、レコードを読み書きしたい | REST API | [REST API](./01-rest-api/index.md)・[Node.js で一括登録](./02-nodejs/index.md) |
 | レコードの追加や変更をきっかけに、kintone の外（Slack など）へ知らせたい | Webhook ＋ API Gateway ＋ Lambda | [Lambda・Webhook・Slack 通知](./04-lambda-webhook/index.md) |
 | 毎朝・毎週など、決まった時刻に処理を動かしたい | EventBridge ＋ Lambda | [定期実行](./05-scheduled/index.md) |

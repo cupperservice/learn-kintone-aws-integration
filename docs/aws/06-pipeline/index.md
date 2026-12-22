@@ -24,7 +24,7 @@
 EventBridge（毎朝7時に起動）                … 定期実行
    ↓
 Lambda
-   ├─ 天気予報 API から天気予報を取得        … JavaScript の基礎（fetch）
+   ├─ 天気予報 API から天気予報を取得        … fetch（前提知識）
    └─ 天気ログアプリに記録（POST）           … REST API
           ↓ Webhook（レコードの追加）        … Lambda・Webhook
 【通知用の関数】[出席番号]-weather-notify
@@ -59,7 +59,7 @@ https://weather-forecast.kappa-as.com/api/forecast/city/130010
 
 API の仕様は `https://weather-forecast.kappa-as.com/docs/spec` で見られます。
 
-外部のデータは、自分で決めた形ではないので、まず中身を見て、どこをたどれば欲しい値に届くかを調べます（[JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md)の「入れ子のデータ」と同じ読み方）。演習で使うのは、次の部分です。
+外部のデータは、自分で決めた形ではないので、まず中身を見て、どこをたどれば欲しい値に届くかを調べます（入れ子のデータを、外側から順にたどります）。演習で使うのは、次の部分です。
 
 | たどり方 | 中身 | 例 |
 |---|---|---|
@@ -104,7 +104,7 @@ https://weather-forecast.kappa-as.com/api/areas?min=50
 | 段 | 使う書き方 | 学んだところ |
 |---|---|---|
 | 毎朝起動する | `cron(0 22 * * ? *)` | [定期実行](../05-scheduled/index.md) |
-| 外部のデータを取る | `await fetch(URL)`、`await response.json()` | [JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md) |
+| 外部のデータを取る | `await fetch(URL)`、`await response.json()` | [JavaScript カスタマイズ編の前提知識](../../javascript/index.md#前提知識) |
 | 取ってきたデータから値を取り出す | `Object.values(…)`、`filter`、`parseInt('30%')`、`Math.max(...配列)` | このページの講義 |
 | kintone に登録する | `POST /k/v1/record.json` | [REST API](../01-rest-api/index.md) |
 | kintone を検索する | `GET /k/v1/records.json?app=…&query=…` | [定期実行](../05-scheduled/index.md) |

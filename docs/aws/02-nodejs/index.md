@@ -3,7 +3,7 @@
 :::info[前提]
 
 - [REST API](../01-rest-api/index.md) を終えていること（API トークン）
-- [JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md) を終えていること（`map`・`async`/`await`・`fetch`）
+- [JavaScript カスタマイズ編の前提知識](../../javascript/index.md#前提知識)（`map`・`async`/`await`・`fetch`）
 
 :::
 
@@ -77,7 +77,7 @@ main();
 ```
 
 - ターミナルで `node add-one.js` と打つと実行されます。
-- `fetch` の2つ目の引数に、`method`（メソッド）、`headers`（ヘッダー）、`body`（本文）を渡します。本文は `JSON.stringify` で文字列にします（[JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md)）。
+- `fetch` の2つ目の引数に、`method`（メソッド）、`headers`（ヘッダー）、`body`（本文）を渡します。本文は `JSON.stringify` で文字列にします。
 - `response.ok` は、成功したら `true`、失敗したら `false` です。失敗したときも `response.json()` でエラーの中身（`message` など）を読めます。
 
 ### 講義②: ファイルを読み込む
@@ -135,7 +135,7 @@ console.log(rows[0]);  // { 備品名: 'サッカーボール', カテゴリ: '�
 | `bom: true` | Excel などが先頭に付ける BOM を取り除く |
 
 - `rows` は、1行が1つのオブジェクトになった配列です。`"` で囲まれた `,` 入りの値も、改行コードの違いも、正しく扱われます。
-- 1行の値は `row.備品名` や `row['備品名']` で取り出せます。あとは、[JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md)で学んだ `map` で kintone のレコードの形に変換します。
+- 1行の値は `row.備品名` や `row['備品名']` で取り出せます。あとは、配列の `map` で kintone のレコードの形に変換します。
 
 #### 5. 1行ずつ読み込んで処理する（ストリーム）
 

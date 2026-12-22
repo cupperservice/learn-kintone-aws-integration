@@ -2,7 +2,7 @@
 
 :::info[前提]
 
-- [カスタマイズ入門（イベント）](../04-events/index.md) を終えていること（`customize.js` とイベント）
+- [カスタマイズ入門（イベント）](../01-events/index.md) を終えていること（`customize.js` とイベント）
 - [データの作り直し](../../basic/14-data-rebuild/index.md) を終えていること（自分が「借りる人」になっている貸出中の備品がある）
 
 :::
@@ -26,7 +26,7 @@
 3. `onclick` に、押したときに実行する関数を入れる。
 4. `kintone.app.getHeaderMenuSpaceElement().appendChild(button)` で、一覧の上の空き場所に置く。
 
-一覧の上の空き場所は、[開発者ツールと VS Code](../01-setup/index.md)でコンソールから文字を出したのと同じ場所です。
+一覧の上の空き場所は、`kintone.app.getHeaderMenuSpaceElement()` で取り出せます。一覧画面でコンソールを開き、`kintone.app.getHeaderMenuSpaceElement().textContent = 'テスト';` を実行すると、どこに文字が出るかを確かめられます（再読み込みすると消えます）。
 
 #### 2. 古いボタンを消してから作る
 
@@ -88,7 +88,7 @@ button.onclick = async () => {
 };
 ```
 
-- `kintone.api(URL, メソッド, 本文)` は、結果が届くまでに時間がかかるので、[JavaScript の基礎（関数・配列・JSON・非同期処理）](../03-basics-async/index.md)で学んだ `await` で待ちます。`await` を使うために、関数に `async` を付けます。
+- `kintone.api(URL, メソッド, 本文)` は、結果が届くまでに時間がかかるので、`await` で待ちます。`await` を使うために、関数に `async` を付けます。
 - 何を変えるかによって、URL が分かれています。
   - フィールドの値を変える：`/k/v1/records.json`
   - ステータスを進める（アクションを実行する）：`/k/v1/records/status.json`。本文にアクション名を書く。

@@ -81,7 +81,7 @@ Webhook は、起きたことを JSON で送ってきます。主な中身は次
 | `record` | そのレコードの中身（`record.備品名.value` の形） |
 | `url` | そのレコードの画面の URL |
 
-`record` の形は、[JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md)の演習の課題4や、[カスタマイズ入門（イベント）](../../javascript/04-events/index.md)の `event.record` と同じです。
+`record` の形は、[カスタマイズ入門（イベント）](../../javascript/01-events/index.md)の `event.record` と同じです。
 
 Webhook が送られるのは、レコードの追加・編集・削除、コメントの書き込み、ステータスの更新といった**操作が行われたとき**です。「返却予定日の3日前になったら」のような、日付や時刻をきっかけにした送信はできません（それは[定期実行](../05-scheduled/index.md)で扱います）。
 
@@ -112,7 +112,7 @@ API Gateway を通ると、Webhook のデータは `event` の中に次の形で
 | `event.queryStringParameters` | URL の `?` より後ろの値 |
 | `event.headers` | リクエストのヘッダー |
 
-`event.body` は文字列なので、`JSON.parse` でオブジェクトに変えてから `webhook.record.備品名.value` のように取り出します（[JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md)の演習の課題4と同じ）。
+`event.body` は文字列なので、`JSON.parse` でオブジェクトに変えてから `webhook.record.備品名.value` のように取り出します。
 
 #### 4. トリガーの追加とエンドポイント URL（デモ）
 
@@ -331,7 +331,7 @@ export const handler = async (event) => {
 
   console.log('操作の種類:', webhook.type);
   // TODO: レコードの「備品名」を console.log で出力する
-  //       ヒント: 「JavaScript の基礎（関数・配列・JSON・非同期処理）」の課題4と同じデータの形
+  //       ヒント: 「カスタマイズ入門（イベント）」の event.record と同じデータの形
 
   return { statusCode: 200, body: 'ok' };
 };

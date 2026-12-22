@@ -43,7 +43,7 @@ sidebar_position: 6
 ### 書くためのエディタ
 
 - 基本機能編では、Windows の「メモ帳」で書く。保存するときは「名前を付けて保存」で、ファイルの種類を「すべてのファイル」にしてから、ファイル名の最後を `.md` にする（そのままだと `.txt` が付いてしまう）。
-- [開発者ツールと VS Code](./javascript/01-setup/index.md) で VS Code をインストールしたあとは、VS Code で書く。
+- JavaScript カスタマイズ編からは、VS Code で書く（VS Code は、[JavaScript カスタマイズ編の前提知識](./javascript/index.md#前提知識)のとおり、受講前にインストールしておく）。
 
 ### Markdown の最低限の書き方
 

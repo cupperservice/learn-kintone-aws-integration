@@ -3,7 +3,7 @@
 :::info[前提]
 
 - [アプリ作成課題](../../basic/15-app-assignment/index.md) を終えていること（そこで作った自分のアプリを拡張する）
-- 必須1（JavaScript）を選ぶ場合：[自動入力・入力チェック](../../javascript/05-auto-input/index.md) を終えていること
+- 必須1（JavaScript）を選ぶ場合：[自動入力・入力チェック](../../javascript/02-auto-input/index.md) を終えていること
 - 必須2（AWS）を選ぶ場合：[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md) を終えていること
 - 選択課題には、それぞれのページ（下の表）を終えていることが必要です
 
@@ -46,20 +46,20 @@
 
 | # | 対象 | やること | 参考にするページ |
 |---|---|---|---|
-| 必須1 | JavaScript カスタマイズ | 自分のアプリに `customize.js` を入れ、プロセス管理のアクションを押したときに、**値の自動入力か入力チェックを1つ以上**行う。困りごとに関係のある内容にする | [カスタマイズ入門（イベント）](../../javascript/04-events/index.md)・[自動入力・入力チェック](../../javascript/05-auto-input/index.md) |
+| 必須1 | JavaScript カスタマイズ | 自分のアプリに `customize.js` を入れ、プロセス管理のアクションを押したときに、**値の自動入力か入力チェックを1つ以上**行う。困りごとに関係のある内容にする | [カスタマイズ入門（イベント）](../../javascript/01-events/index.md)・[自動入力・入力チェック](../../javascript/02-auto-input/index.md) |
 | 必須2 | Webhook → Lambda → Slack 通知 | 自分のアプリでステータスが更新されたら、自分の Slack チャンネルに、誰が何をしたか分かるメッセージを送る。Slack の URL は Lambda の環境変数から読み出す | [Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md) |
 
 **必須1の進め方のヒント**
 
-- 自分のアプリ用に、新しい `customize.js` を作る（[カスタマイズ入門（イベント）](../../javascript/04-events/index.md)の雛形の形から始める）。備品貸出管理アプリのファイルを上書きしない。
-- 条件に使うボタン名は、自分のアプリのプロセス管理の設定と1文字も違わず同じにする（[自動入力・入力チェック](../../javascript/05-auto-input/index.md)の講義①の `console.log` で確かめる）。
+- 自分のアプリ用に、新しい `customize.js` を作る（[カスタマイズ入門（イベント）](../../javascript/01-events/index.md)の雛形の形から始める）。備品貸出管理アプリのファイルを上書きしない。
+- 条件に使うボタン名は、自分のアプリのプロセス管理の設定と1文字も違わず同じにする（[自動入力・入力チェック](../../javascript/02-auto-input/index.md)の講義①の `console.log` で確かめる）。
 - `record['…']` に書くのは**フィールドコード**です。[アプリ作成課題](../../basic/15-app-assignment/index.md)で作ったフィールドは、フィールド名とフィールドコードが違うことがあります。フォームの設定で、各フィールドのフィールドコードを確かめてから書く。`Cannot read properties of undefined` が出たら、まずここを疑う。
 
 **必須2の進め方のヒント**
 
 1. 新しい Lambda 関数 `[出席番号]-myapp-webhook` を作り（実行ロールは `LabRole`）、[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)と同じ手順で API Gateway のトリガーを追加する。
 2. [Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)で作った `[出席番号]-kintone-webhook` のコードをコピーして貼り付け、備品貸出管理アプリのフィールドコード（`備品名`・`借りる人` など）やメッセージを、自分のアプリのものに書き換える。
-    - 「誰が」には、アクションを押した人が入る「更新者」（`webhook.record.更新者.value.name`）が使えます。「借りる人」のようなユーザー選択は配列（`value[0]?.name`）ですが、更新者は1人なので配列ではありません（[カスタマイズ入門（イベント）](../../javascript/04-events/index.md)の課題6の「作成者」と同じ形）。届いた本文は CloudWatch Logs で確かめましょう。
+    - 「誰が」には、アクションを押した人が入る「更新者」（`webhook.record.更新者.value.name`）が使えます。「借りる人」のようなユーザー選択は配列（`value[0]?.name`）ですが、更新者は1人なので配列ではありません（[カスタマイズ入門（イベント）](../../javascript/01-events/index.md)の課題6の「作成者」と同じ形）。届いた本文は CloudWatch Logs で確かめましょう。
 3. 新しい関数の「設定」タブ →「環境変数」に、[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)と同じ `SLACK_WEBHOOK_URL` を設定する。コードに直接書かない。
 4. 自分のアプリの設定 →「Webhook」で、送信先を新しい API の URL にし、条件の「ステータスの更新」にチェックを入れて保存し、アプリを更新する。
 5. アクションを押して、Slack にメッセージが届くことを確かめる。届かないときは CloudWatch Logs を見る（[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)）。
@@ -68,11 +68,11 @@
 
 | 対象 | 例 | 参考にするページ |
 |---|---|---|
-| UI カスタマイズ | 一覧の上にボタンを置いて、まとめて操作する。条件に合うレコードの背景の色を変える | [UI カスタマイズ](../../javascript/06-ui/index.md) |
+| UI カスタマイズ | 一覧の上にボタンを置いて、まとめて操作する。条件に合うレコードの背景の色を変える | [UI カスタマイズ](../../javascript/03-ui/index.md) |
 | REST API で一括登録 | Node.js のスクリプトで、CSV のデータを自分のアプリにまとめて登録する | [Node.js で一括登録](../02-nodejs/index.md) |
 | 定期実行バッチ | EventBridge で毎朝・毎週、期限が近いもの・まだ終わっていないものを REST API で検索して Slack に知らせる | [定期実行](../05-scheduled/index.md) |
 | 外部データ連携 | 公開データ（天気予報など）を取ってきて、自分のアプリのデータと組み合わせて記録・通知する | [外部データ連携](../06-pipeline/index.md) |
-| そのほか | 必須1の入力チェックを増やして困りごとを幅広く防ぐ など | [自動入力・入力チェック](../../javascript/05-auto-input/index.md) |
+| そのほか | 必須1の入力チェックを増やして困りごとを幅広く防ぐ など | [自動入力・入力チェック](../../javascript/02-auto-input/index.md) |
 
 選択課題で REST API を使うときは、そのために必要な権限だけを付けた API トークンを、自分のアプリで新しく発行します（検索だけなら「レコード閲覧」だけ）。トークンは Lambda の環境変数に置いて読み出します（[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)）。
 
@@ -88,11 +88,11 @@
 | D：ゼミの備品購入申請 | 「申請する」を押したとき、金額が上限（例：3万円）を超えていたら止める | 「申請する」が押されたら「ゼミ長へ：(申請者)さんから購入申請: (品名)」、「承認する」が押されたら「(申請者)さんへ：承認されました: (品名)」を知らせる | 希望納期が近いのにまだ購入していない申請を毎朝知らせる（定期実行） |
 
 - Slack の URL は自分のチャンネル用の1つだけなので、通知はすべて自分のチャンネルに届きます。「店長に」「ゼミ長へ」のように相手を分けたいときは、メッセージの文面で誰あてかを示します。
-- C の「担当者が空ならログインユーザーを入れる」のように、ユーザー選択のフィールドに値を入れるときは、配列の形で `record['担当者'].value = [{ code: kintone.getLoginUser().code }];` と書きます（[カスタマイズ入門（イベント）](../../javascript/04-events/index.md)の課題6のとおり、ユーザー選択の値はオブジェクトの配列です）。空かどうかは `record['担当者'].value.length === 0` で確かめます。
+- C の「担当者が空ならログインユーザーを入れる」のように、ユーザー選択のフィールドに値を入れるときは、配列の形で `record['担当者'].value = [{ code: kintone.getLoginUser().code }];` と書きます（[カスタマイズ入門（イベント）](../../javascript/01-events/index.md)の課題6のとおり、ユーザー選択の値はオブジェクトの配列です）。空かどうかは `record['担当者'].value.length === 0` で確かめます。
 
 ### これまでの課題が終わっていない人へ
 
-必須1は[カスタマイズ入門（イベント）](../../javascript/04-events/index.md)〜[UI カスタマイズ](../../javascript/06-ui/index.md)、必須2は[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)の内容を、自分のアプリでもう一度行うものです。それまでのページで詰まっていた人も、必須課題に取り組むことで追いつけます。分からないところは、そのページを開き直して確かめ、それでも進まなければ教員に相談してください。
+必須1は[カスタマイズ入門（イベント）](../../javascript/01-events/index.md)〜[UI カスタマイズ](../../javascript/03-ui/index.md)、必須2は[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)の内容を、自分のアプリでもう一度行うものです。それまでのページで詰まっていた人も、必須課題に取り組むことで追いつけます。分からないところは、そのページを開き直して確かめ、それでも進まなければ教員に相談してください。
 
 ### 評価軸
 

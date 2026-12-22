@@ -5,7 +5,7 @@ kintone の基本機能から、JavaScript カスタマイズ・REST API・Webho
 | 編 | ページ数 | 内容 |
 |---|---|---|
 | 1. 基本機能編 | 14 | 部活動の備品貸出管理アプリをクラス全体で作りながら、kintone の標準機能を一通り学ぶ |
-| 2. JavaScript カスタマイズ編 | 6 | JavaScript の基礎を学び、kintone の画面をカスタマイズする |
+| 2. JavaScript カスタマイズ編 | 3 | JavaScript で kintone の画面をカスタマイズする（JavaScript の基礎は前提知識） |
 | 3. REST API・AWS連携編 | 7 | REST API・Webhook を学び、AWS と連携させる |
 | 4. ハッカソン・課題解決編 | 6 | 3人1組のチームで、自分たちの困りごとを解決するアプリを企画・開発・発表する |
 
