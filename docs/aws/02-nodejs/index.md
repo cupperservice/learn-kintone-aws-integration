@@ -287,7 +287,7 @@ main();
 `import.js` を、講義②の5の方法（1行ずつ読む）に書き換えます。1行読むたびに `records` に追加し、100件たまったら登録して `records` を空に戻します。最後に、100件に満たずに残った分も登録します。こうすると、100件を超える CSV でも登録できます。
 
 - `fetch` で登録する部分は、`addRecords(records)` という関数にまとめておくと、2か所から呼び出せます。
-- 動作確認には、[アプリ作成と CSV の読み込み](../../basic/03-introduction/index.md)で使った <Download href="/kintone/materials/equipment-import.csv">equipment-import.csv</Download>（100件）の最後に数行足して、100件を超えるようにしたファイルが使えます。この CSV には「管理番号」などほかの列もありますが、`columns: true` なので、`row.備品名`・`row.カテゴリ`・`row.状態` だけを取り出せば、そのまま使えます。
+- 動作確認には、[フィールドの型を見直す](../../basic/04-field-types/index.md)で表記をそろえたあとの備品リスト <Download href="/kintone/materials/equipment-clean.csv">equipment-clean.csv</Download>（100件）の最後に数行足して、100件を超えるようにしたファイルが使えます。この CSV には「管理番号」などほかの列もありますが、`columns: true` なので、`row.備品名`・`row.カテゴリ`・`row.状態` だけを取り出せば、そのまま使えます。
 
 ```js
 const fs = require('fs');

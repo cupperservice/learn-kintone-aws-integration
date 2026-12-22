@@ -5,11 +5,24 @@
     python3 generate_import_csv.py                          # 返却予定日は、実行した日を授業日として決める
     python3 generate_import_csv.py --lesson-date 2026-10-20 # 「ビュー・グラフ」を扱う授業日を指定する
 
-以下の4ファイルを書き出す。
+以下のファイルを書き出す。
 - 演習用 CSV（学生に配布）: static/kintone/materials/equipment-import.csv
-  UTF-8（BOM 付き）。100件。備品名の誤字を3件わざと含めている（演習② の手順2で直させる）。
+  UTF-8（BOM 付き）。100件。部の人が手で書いてきた Excel の台帳を、そのまま CSV にしたもの。
+  「アプリ作成と CSV の読み込み」で、すべて文字列（1行）のアプリに読み込み、
+  「フィールドの型を見直す」で、表記をそろえて正しい型のフィールドに入れ直す。わざと次の汚れを含めている。
+    - 備品名の誤字3件（「アプリ作成と CSV の読み込み」の演習② の手順2で直させる）
+    - カテゴリ・状態の表記ゆれ（DIRTY_CATEGORY・DIRTY_STATUS）
+    - 購入日は「2024/1/5」形式（0 を付けない）。数件だけ「2024年1月5日」形式（WAREKI_STYLE_DATES）
+    - 貸出中は「○」と「貸出中」が混ざる
+- 演習用の台帳（学生に配布）: static/kintone/materials/equipment-ledger.xlsx
+  演習用 CSV と同じ中身の Excel ファイル。「カテゴリ別集計」シートで、表記ゆれのせいで集計が分かれる様子を見せる。
+- 教員デモ用の台帳: このディレクトリの 備品台帳_FINAL.xlsx・備品台帳_FINAL2_これが最新.xlsx・備品台帳_FINAL2_佐藤修正版.xlsx
+  演習用の台帳と同じ中身を、3つのファイル名で保存したもの（「どれが最新か分からない」のデモ用）。
+- 整えた CSV（学生に配布）: static/kintone/materials/equipment-clean.csv
+  「フィールドの型を見直す」で表記をそろえたあとの、期待する値（購入日は 2024-11-18 形式。備品名の誤字は残している）。
+  「フィールドの型を見直す」でうまくいかなかった学生や、「Node.js で一括登録」の動作確認に使う。
 - 失敗する CSV（教員のデモ用）: このディレクトリの equipment-import_失敗例.csv
-  中身は演習用と同じだが、文字コードを Shift-JIS に、購入日を「2024年4月1日」形式にしている。
+  整えた CSV と同じ中身を、文字コードを Shift-JIS に、購入日を「2024年4月1日」形式にしている。
 - 返却予定日の CSV（「ビュー・グラフ」で学生に配布）: static/kintone/materials/return-dates.csv
   UTF-8（BOM 付き）。貸出中の備品だけの「管理番号,返却予定日」。CSV 読み込みの「更新」で、
   管理番号を「更新キー」にして読み込ませる。返却予定日は、「ビュー・グラフ」を扱う授業日の3日前〜3週間後に散らばる。
@@ -28,6 +41,8 @@ import random
 from datetime import date, timedelta
 from pathlib import Path
 
+from openpyxl import Workbook
+
 random.seed(2026)
 
 MATERIALS_DIR = Path(__file__).parent
@@ -37,6 +52,13 @@ EXERCISE_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-impor
 FAILING_CSV = MATERIALS_DIR / "equipment-import_失敗例.csv"
 RETURN_DATES_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "return-dates.csv"
 REIMPORT_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-reimport.csv"
+LEDGER_XLSX = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-ledger.xlsx"
+CLEAN_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-clean.csv"
+DEMO_LEDGER_FILENAMES = [
+    "備品台帳_FINAL.xlsx",
+    "備品台帳_FINAL2_これが最新.xlsx",
+    "備品台帳_FINAL2_佐藤修正版.xlsx",
+]
 
 # 返却予定日は、授業日の何日前〜何日後に散らばらせるか
 RETURN_DAYS_FROM = -3
@@ -47,7 +69,7 @@ HEADERS = ["備品名", "カテゴリ", "管理番号", "購入日", "状態", "
 
 ROW_COUNT = 100
 
-# カテゴリ・状態の値は、アプリのドロップダウンの選択肢と一致させる
+# カテゴリ・状態の正しい値（「フィールドの型を見直す」で作るドロップダウンの選択肢と一致させる）
 ITEMS_BY_CATEGORY = {
     "スポーツ用品": [
         "サッカーボール", "バスケットボール", "バレーボール", "卓球ラケット",
@@ -103,6 +125,25 @@ ACCESSORIES_BY_ITEM = {
     "ストップウォッチ": [("電池", 2, 200)],  # 400円
 }
 
+# 台帳の汚れ（「フィールドの型を見直す」で直させる）。
+# 管理番号 → 汚れた値。どの行を汚すかは決め打ちにして、表記をそろえる手順と数が毎回同じになるようにする。
+# 行は build_rows() のあとで、元のカテゴリ・状態に合うものを DIRTY_SEED の乱数で選ぶ。
+DIRTY_SEED = 7
+DIRTY_CATEGORY = {
+    # 正しい値 → [(汚れた値, 件数)]
+    "スポーツ用品": [("スポーツ", 6), ("スポーツ用具", 3)],
+    "楽器": [("楽器類", 4)],
+    "備品": [("その他備品", 3)],
+}
+DIRTY_STATUS = {
+    "良好": [("良い", 6)],
+    "紛失": [("なくした", 2)],
+}
+# 「2024年1月5日」形式で書かれている行の数
+WAREKI_STYLE_DATES = 5
+# 貸出中の行のうち、「貸出中」と書かれている行の数（残りは「○」）
+ON_LOAN_WRITTEN_OUT = 5
+
 REIMPORT_HEADERS = [
     "レコードの開始行", "備品名", "カテゴリ", "管理番号", "購入日", "状態", "保管場所",
     "付属品名", "数量", "単価",
@@ -124,6 +165,85 @@ def build_rows():
         on_loan = "貸出中" if status != "紛失" and random.random() < 0.3 else ""
         rows.append((name, category, f"EQ-{number:04d}", purchased, status, location, on_loan))
     return rows
+
+
+def make_dirty(rows):
+    """整えた行から、汚れた台帳の行（すべて文字列）を作る"""
+    rng = random.Random(DIRTY_SEED)
+    dirty = [list(row) for row in rows]
+    used = set()
+
+    def pick(column, value, count):
+        candidates = [i for i, row in enumerate(rows) if row[column] == value and (i, column) not in used]
+        chosen = rng.sample(candidates, count)
+        for i in chosen:
+            used.add((i, column))
+        return chosen
+
+    for clean, variants in DIRTY_CATEGORY.items():
+        for variant, count in variants:
+            for i in pick(1, clean, count):
+                dirty[i][1] = variant
+    for clean, variants in DIRTY_STATUS.items():
+        for variant, count in variants:
+            for i in pick(4, clean, count):
+                dirty[i][4] = variant
+
+    wareki = set(rng.sample(range(len(rows)), WAREKI_STYLE_DATES))
+    for i, row in enumerate(rows):
+        d = row[3]
+        dirty[i][3] = f"{d.year}年{d.month}月{d.day}日" if i in wareki else f"{d.year}/{d.month}/{d.day}"
+
+    on_loan_rows = [i for i, row in enumerate(rows) if row[6]]
+    written_out = set(rng.sample(on_loan_rows, ON_LOAN_WRITTEN_OUT))
+    for i in on_loan_rows:
+        dirty[i][6] = "貸出中" if i in written_out else "○"
+    return [tuple(row) for row in dirty]
+
+
+def write_dirty_csv(path, dirty_rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(HEADERS)
+        writer.writerows(dirty_rows)
+    print(f"生成しました: {path}")
+
+
+def build_ledger_workbook(dirty_rows):
+    wb = Workbook()
+    ledger = wb.active
+    ledger.title = "備品台帳"
+    ledger.append(HEADERS)
+    for row in dirty_rows:
+        ledger.append(list(row))
+
+    # カテゴリ別集計: 表記ゆれのせいで、同じカテゴリの件数が分かれてしまう
+    summary = wb.create_sheet("カテゴリ別集計")
+    summary.append(["カテゴリ（台帳に書かれている値）", "件数（COUNTIF）"])
+    seen = []
+    for row in dirty_rows:
+        if row[1] not in seen:
+            seen.append(row[1])
+    for r, value in enumerate(seen, start=2):
+        summary.cell(row=r, column=1, value=value)
+        summary.cell(row=r, column=2, value=f"=COUNTIF(備品台帳!B:B,A{r})")
+    summary.cell(
+        row=len(seen) + 3,
+        column=1,
+        value="※「スポーツ」「スポーツ用具」は「スポーツ用品」のつもりで書かれているが、表記が違うため件数が分かれている",
+    )
+    return wb
+
+
+def write_ledgers(dirty_rows):
+    wb = build_ledger_workbook(dirty_rows)
+    LEDGER_XLSX.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(LEDGER_XLSX)
+    print(f"生成しました: {LEDGER_XLSX}")
+    for filename in DEMO_LEDGER_FILENAMES:
+        wb.save(MATERIALS_DIR / filename)
+        print(f"生成しました: {MATERIALS_DIR / filename}")
 
 
 def write_csv(path, rows, encoding, format_date):
@@ -182,7 +302,10 @@ def main():
     args = parser.parse_args()
 
     rows = build_rows()
-    write_csv(EXERCISE_CSV, rows, "utf-8-sig", lambda d: d.isoformat())
+    dirty_rows = make_dirty(rows)
+    write_dirty_csv(EXERCISE_CSV, dirty_rows)
+    write_ledgers(dirty_rows)
+    write_csv(CLEAN_CSV, rows, "utf-8-sig", lambda d: d.isoformat())
     write_csv(FAILING_CSV, rows, "shift_jis", lambda d: f"{d.year}年{d.month}月{d.day}日")
     write_return_dates_csv(rows, args.lesson_date)
     write_reimport_csv(rows)

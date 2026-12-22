@@ -7,7 +7,9 @@ sidebar_position: 2
 ## 概要
 
 kintone の基本機能を、抽象的な機能一覧としてではなく、**1つのアプリを育てていく過程**として学びます。  
-クラス共通の題材として「部活動・サークルの備品貸出管理アプリ」を作りながら進め、最後のアプリ作成課題では、各自が自由に決めた題材（自分の所属団体の部活・サークル・アルバイト先など）のアプリを新しく一から作り、中間レポートにまとめます（題材の例としてシナリオも用意しています）。
+クラス共通の題材は「部活動・サークルの備品貸出管理アプリ」です。最初は、部で使っている Excel の台帳を**そのまま** kintone に移します。使ってみると、台帳のままでは困ることが見つかります。各ページの冒頭の「いまのアプリの困りごと」で、その時点のアプリで困っていることを確かめ、それを kintone の機能で1つずつ直しながら、アプリを育てていきます。
+
+最後のアプリ作成課題では、同じ流れ（台帳のまま作る → 困りごとを見つける → 直す）で、各自が自由に決めた題材（自分の所属団体の部活・サークル・アルバイト先など）のアプリを新しく一から作り、中間レポートにまとめます（題材の例としてシナリオも用意しています）。
 
 ### 他の題材候補
 
@@ -33,15 +35,16 @@ kintone の基本機能を、抽象的な機能一覧としてではなく、**1
 
 1. [ノーコード・ローコードとは](./01-no-code-low-code/index.md)
 2. [kintone の基本（スペース・アプリ・レコード）](./02-kintone-basics/index.md)
-3. [アプリ作成と CSV の読み込み](./03-introduction/index.md)
-4. [ビュー・グラフ](./04-views-and-graphs/index.md)
-5. [通知・リマインダー](./05-reminders/index.md)
-6. [アクセス権](./06-permissions/index.md)
-7. [プロセス管理](./07-process-management/index.md)
-8. [ルックアップ・関連レコード](./08-lookup/index.md)
-9. [アプリアクション](./09-app-actions/index.md)
-10. [カテゴリー](./10-categories/index.md)
-11. [テーブル](./11-tables/index.md)
-12. [計算フィールド](./12-calculated-fields/index.md)
-13. [データの作り直し](./13-data-rebuild/index.md)
-14. [アプリ作成課題](./14-app-assignment/index.md)
+3. [アプリ作成と CSV の読み込み](./03-introduction/index.md)（台帳のまま移す）
+4. [フィールドの型を見直す](./04-field-types/index.md)
+5. [ビュー・グラフ](./05-views-and-graphs/index.md)
+6. [通知・リマインダー](./06-reminders/index.md)
+7. [アクセス権](./07-permissions/index.md)
+8. [プロセス管理](./08-process-management/index.md)
+9. [ルックアップ・関連レコード](./09-lookup/index.md)
+10. [アプリアクション](./10-app-actions/index.md)
+11. [カテゴリー](./11-categories/index.md)
+12. [テーブル](./12-tables/index.md)
+13. [計算フィールド](./13-calculated-fields/index.md)
+14. [データの作り直し](./14-data-rebuild/index.md)
+15. [アプリ作成課題](./15-app-assignment/index.md)

@@ -16,7 +16,7 @@ sidebar_position: 6
 次のページは例外です。
 
 - **[最終発表](./hackathon/06-final-presentation/index.md)**：発表資料を提出します。
-- **[アプリ作成課題](./basic/14-app-assignment/index.md)**：ステップ1では設計メモだけを作ります。ステップ2では、通常の雛形の代わりにアプリ作成課題のレポート雛形を使い、800〜1200字で書きます。
+- **[アプリ作成課題](./basic/15-app-assignment/index.md)**：ステップ1では設計メモだけを作ります。ステップ2では、通常の雛形の代わりにアプリ作成課題のレポート雛形を使い、800〜1200字で書きます。
 - **[アプリ拡張課題](./aws/07-app-extension/index.md)**：設計メモと成果物を作り、通常の雛形の代わりにアプリ拡張課題のレポート雛形を使い、800〜1200字で書きます。
 
 ## レポートの雛形
@@ -26,7 +26,7 @@ sidebar_position: 6
 | 編 | 雛形 | 主な項目 |
 |---|---|---|
 | 1. 基本機能編 | <Download href="/kintone/report-templates/basic-report.md">basic-report.md</Download> | 作ったもの／工夫とその理由／つまずきと解決／身近な場面での使い道／わかったこと |
-| 1. 基本機能編 アプリ作成課題 | <Download href="/kintone/report-templates/basic-midterm-report.md">basic-midterm-report.md</Download> | 題材と困りごと／作ったアプリ（必須課題）／選択課題／一番の工夫とその理由／つまずきと解決／基本機能編でわかったこと |
+| 1. 基本機能編 アプリ作成課題 | <Download href="/kintone/report-templates/basic-midterm-report.md">basic-midterm-report.md</Download> | 題材と困りごと／作ったアプリ（必須課題。台帳のまま → 改善を含む）／選択課題／一番の工夫とその理由／つまずきと解決／基本機能編でわかったこと |
 | 2. JavaScript カスタマイズ編・3. REST API・AWS連携編（開発編） | <Download href="/kintone/report-templates/development-report.md">development-report.md</Download> | 作ったもの／処理の流れ／大事なコード／エラーと解決／わかったこと |
 | 3. REST API・AWS連携編 アプリ拡張課題 | <Download href="/kintone/report-templates/customize-midterm-report.md">customize-midterm-report.md</Download> | 拡張したアプリと困りごと／追加した機能（必須課題・選択課題）／処理の流れ／大事なコード／一番の工夫とその理由／つまずきと解決／わかったこと・ハッカソンで使いたいこと |
 | 4. ハッカソン・課題解決編 | <Download href="/kintone/report-templates/hackathon-report.md">hackathon-report.md</Download> | この回の目標と達成度／自分の担当／つまずきと解決／チームへの工夫／次回やること |
@@ -57,7 +57,7 @@ sidebar_position: 6
 
 ## 記入例（アプリ作成と CSV の読み込み）
 
-本文は735字です。同じ内容のファイルを <Download href="/kintone/report-examples/basic-01-example.md">basic-01-example.md</Download> としてダウンロードできます。
+本文は715字です。同じ内容のファイルを <Download href="/kintone/report-examples/basic-01-example.md">basic-01-example.md</Download> としてダウンロードできます。
 
 ```markdown
 # レポート：基本機能編「アプリ作成と CSV の読み込み」
@@ -69,10 +69,11 @@ sidebar_position: 6
 ## 1. 今回作ったもの
 
 個人スペース「05_山田花子」を作り、隣の席の人とメンバーとして招待し合った。
-そのスペースの中に「05_備品貸出管理」アプリを作り、備品名・カテゴリ・管理番号・
-購入日・状態・保管場所・貸出中フラグの7つのフィールドを追加した。
-その後、先生が配布した備品リストの CSV をインポートして100件のレコードを登録し、
-備品名の誤字があった3件を手で直した。最後に、テスト用に1件登録したレコードを削除した。
+そのスペースの中に「05_備品貸出管理」アプリを作り、部の台帳と同じ7つの列を、
+すべて文字列（1行）のフィールドとして追加した。
+その後、台帳を CSV にしたファイルをインポートして100件のレコードを登録し、
+誤字の3件を手で直した。使ってみると、購入日で並べ替えても日付の順にならず、
+「スポーツ用品」で絞り込むと「スポーツ」と書かれた備品が漏れることが分かった。
 
 ## 2. 工夫した点とその理由
 
@@ -98,7 +99,6 @@ CSV をインポートしようとしたとき、対応付けの画面に「文�
 
 ## 5. わかったこと・次に知りたいこと
 
-Excel の表と違って、ドロップダウンで選ばせると「サッカーボール」「サッカー用ボール」
-のような表記ゆれが起きないことがわかった。次は、貸出中の備品だけを一覧で
-すぐに見られるようにする方法を知りたい。
+台帳のまま移しただけでは、Excel のときの困りごとがそのまま残ることがわかった。
+次は、型をあとから直す方法を知りたい。
 ```

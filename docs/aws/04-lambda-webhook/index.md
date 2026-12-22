@@ -4,7 +4,7 @@
 
 - [REST API](../01-rest-api/index.md) を終えていること（`fetch` で POST する書き方と API トークンを使う）
 - [AWS・Slack の準備](../03-setup/index.md) を終えていること（Slack のチャンネルと Learner Lab を使う。[AWS を使うときの共通ルール](../03-setup/index.md#aws-を使うときの共通ルール)を守る）
-- [プロセス管理](../../basic/07-process-management/index.md) を終えていること（ステータスごとに通知を変える）
+- [プロセス管理](../../basic/08-process-management/index.md) を終えていること（ステータスごとに通知を変える）
 
 :::
 
@@ -360,7 +360,7 @@ Lambda のコードは、演習②で書いたものをそのまま使います�
 
 ### 演習④: kintone の操作を Slack に知らせる
 
-演習①〜③で作った Lambda 関数を拡張し、kintone で**貸出申請・貸し出し・返却（ステータスの更新）**や、新しい備品の登録（レコードの追加）が行われたときに、自分の Slack チャンネルへ通知メッセージを送る。[プロセス管理](../../basic/07-process-management/index.md)で作った流れ（貸出可能 → 申請中 → 貸出中 → 貸出可能）に合わせて、ステータスごとにメッセージを変えます。
+演習①〜③で作った Lambda 関数を拡張し、kintone で**貸出申請・貸し出し・返却（ステータスの更新）**や、新しい備品の登録（レコードの追加）が行われたときに、自分の Slack チャンネルへ通知メッセージを送る。[プロセス管理](../../basic/08-process-management/index.md)で作った流れ（貸出可能 → 申請中 → 貸出中 → 貸出可能）に合わせて、ステータスごとにメッセージを変えます。
 
 1. kintone の Webhook の設定で、通知を送信する条件に「ステータスの更新」も追加する。
 2. 教員から配布された、自分のチャンネル用の Incoming Webhook URL を、演習①で作った関数の環境変数 `SLACK_WEBHOOK_URL` に設定する（講義③の3）。あわせて、環境変数 `KINTONE_APP_ID` に、備品貸出管理のアプリ ID を設定する（講義④の1）。
@@ -433,7 +433,7 @@ export const handler = async (event) => {
 
 #### 発展課題
 
-[ルックアップ・関連レコード](../../basic/08-lookup/index.md)で作った修理依頼アプリにも、同じ API Gateway の URL を送信先にした Webhook（「レコードの追加」）を設定し、修理依頼が登録されたら「修理依頼: (備品名)（(依頼内容)）」を Slack に送る。同じ Lambda 関数で受けるので、修理依頼アプリのアプリ ID を環境変数 `REPAIR_APP_ID` に置き、アプリの確認を「`KINTONE_APP_ID` か `REPAIR_APP_ID` なら通す」形に変える。どちらのアプリから届いたかは、`webhook.app.id` で見分ける。
+[ルックアップ・関連レコード](../../basic/09-lookup/index.md)で作った修理依頼アプリにも、同じ API Gateway の URL を送信先にした Webhook（「レコードの追加」）を設定し、修理依頼が登録されたら「修理依頼: (備品名)（(依頼内容)）」を Slack に送る。同じ Lambda 関数で受けるので、修理依頼アプリのアプリ ID を環境変数 `REPAIR_APP_ID` に置き、アプリの確認を「`KINTONE_APP_ID` か `REPAIR_APP_ID` なら通す」形に変える。どちらのアプリから届いたかは、`webhook.app.id` で見分ける。
 
 ### 終了前チェック
 
