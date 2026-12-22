@@ -4,7 +4,7 @@
 
 - [JavaScript の基礎（関数・配列・JSON・非同期処理）](../03-basics-async/index.md) を終えていること（アロー関数・`async`/`await`）
 - [開発者ツールと VS Code](../01-setup/index.md) を終えていること（VS Code）
-- [データの作り直し](../../basic/13-data-rebuild/index.md) を終えていること（課題6で、返却予定日・付属品・保管場所の選択・借りる人などのフィールドを使う）
+- [データの作り直し](../../basic/14-data-rebuild/index.md) を終えていること（課題6で、返却予定日・付属品・保管場所の選択・借りる人などのフィールドを使う）
 
 :::
 
@@ -217,7 +217,7 @@ VS Code を使います。このページでは値を書き換えず、**どの�
 
 - 課題1〜5で使っていないイベントを cybozu developer network の「[kintone JavaScript API](https://cybozu.dev/ja/kintone/docs/js-api/)」で1つ探して登録し、いつ動くか・`event` に何が入っているかを確かめる（例：`app.record.index.edit.show`（一覧で直接編集を始めたとき）、`app.record.detail.delete.submit`（レコードを削除するとき））。
 - 課題5を「状態」以外のフィールド（「返却予定日」など）でも試す。change イベントが使えないフィールドの種類があることも、cybozu developer network で調べてみる。
-- [ビュー・グラフ](../../basic/05-views-and-graphs/index.md)で作ったカレンダー形式のビューに切り替え、課題1の件数の表示がどうなるかを見る。`console.log(event.records)` で中身を見て、表形式のビューと何が違うかを調べる。
+- [ビュー・グラフ](../../basic/06-views-and-graphs/index.md)で作ったカレンダー形式のビューに切り替え、課題1の件数の表示がどうなるかを見る。`console.log(event.records)` で中身を見て、表形式のビューと何が違うかを調べる。
 
 ### 成果物と完了条件
 

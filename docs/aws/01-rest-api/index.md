@@ -4,7 +4,7 @@
 
 - [JavaScript の基礎（関数・配列・JSON・非同期処理）](../../javascript/03-basics-async/index.md) を終えていること（JSON の読み方）
 - [開発者ツールと VS Code](../../javascript/01-setup/index.md) を終えていること（VS Code のターミナル）
-- [データの作り直し](../../basic/13-data-rebuild/index.md) を終えていること
+- [データの作り直し](../../basic/14-data-rebuild/index.md) を終えていること
 
 :::
 
@@ -104,7 +104,7 @@ curl.exe "https://<サブドメイン>.cybozu.com/k/v1/record.json?app=<アプ�
 | `-d "@body.json"` | 本文としてファイルの中身を送る |
 | `-o ファイル名` | 結果をファイルに保存する |
 
-**やってみよう**（演習の手順1で API トークンを発行したあとに行う）：自分のアプリの一覧画面でレコード番号を1つ確かめ、上のコマンドの `id=1` をその番号に変えて実行する。[データの作り直し](../../basic/13-data-rebuild/index.md)でデータを読み込み直したので、レコード番号1はありません。保存した `record1.json` を VS Code で開いて、備品名を探す。
+**やってみよう**（演習の手順1で API トークンを発行したあとに行う）：自分のアプリの一覧画面でレコード番号を1つ確かめ、上のコマンドの `id=1` をその番号に変えて実行する。[データの作り直し](../../basic/14-data-rebuild/index.md)でデータを読み込み直したので、レコード番号1はありません。保存した `record1.json` を VS Code で開いて、備品名を探す。
 
 ### 早見表
 

@@ -10,7 +10,7 @@ sidebar_position: 4
 
 この編の一番の特徴は、**AWS のサービス（Lambda、API Gateway、EventBridge など）と kintone を実際に連携させる**ことです。「ノーコードで作ったアプリ」と「クラウドのサービス」がつながる体験を通して、システム間連携の考え方を身につけます。
 
-AWS は初学者を想定しています。[AWS・Slack の準備](./03-setup/index.md)で Slack と AWS Academy Learner Lab を準備し、[Lambda・Webhook・Slack 通知](./04-lambda-webhook/index.md)で Lambda・API Gateway・Webhook の基礎を扱います。最後の[アプリ拡張課題](./07-app-extension/index.md)では、[アプリ作成課題](../basic/14-app-assignment/index.md)で作った自分のアプリを、[JavaScript カスタマイズ編](../javascript/index.md)とこの編で学んだことを使って拡張し、レポートにまとめます。
+AWS は初学者を想定しています。[AWS・Slack の準備](./03-setup/index.md)で Slack と AWS Academy Learner Lab を準備し、[Lambda・Webhook・Slack 通知](./04-lambda-webhook/index.md)で Lambda・API Gateway・Webhook の基礎を扱います。最後の[アプリ拡張課題](./07-app-extension/index.md)では、[アプリ作成課題](../basic/15-app-assignment/index.md)で作った自分のアプリを、[JavaScript カスタマイズ編](../javascript/index.md)とこの編で学んだことを使って拡張し、レポートにまとめます。
 
 AWS を使うページでは、[AWS を使うときの共通ルール](./03-setup/index.md#aws-を使うときの共通ルール)を必ず守ってください。
 
@@ -20,9 +20,9 @@ AWS を使うページでは、[AWS を使うときの共通ルール](./03-setu
 
 | 実現したいこと | 使う仕組み | 学ぶページ |
 |---|---|---|
-| ほかのフィールドの値から計算して表示したい | 計算フィールド | [計算フィールド](../basic/12-calculated-fields/index.md) |
-| 申請・承認のように、状態と担当者を順に進めたい | プロセス管理 | [プロセス管理](../basic/08-process-management/index.md) |
-| 期限が近づいたら、kintone の中で知らせたい | 通知・リマインダー | [通知・リマインダー](../basic/06-reminders/index.md) |
+| ほかのフィールドの値から計算して表示したい | 計算フィールド | [計算フィールド](../basic/13-calculated-fields/index.md) |
+| 申請・承認のように、状態と担当者を順に進めたい | プロセス管理 | [プロセス管理](../basic/09-process-management/index.md) |
+| 期限が近づいたら、kintone の中で知らせたい | 通知・リマインダー | [通知・リマインダー](../basic/07-reminders/index.md) |
 | 入力中に値を自動で入れたい・保存前に入力をチェックしたい | JavaScript カスタマイズ | [自動入力・入力チェック](../javascript/05-auto-input/index.md) |
 | 画面にボタンや表示を足したい | JavaScript カスタマイズ | [UI カスタマイズ](../javascript/06-ui/index.md) |
 | kintone の外のプログラムから、レコードを読み書きしたい | REST API | [REST API](./01-rest-api/index.md)・[Node.js で一括登録](./02-nodejs/index.md) |
