@@ -4,7 +4,7 @@
 
 - [JavaScript の基礎（関数・配列・JSON・非同期処理）](../03-basics-async/index.md) を終えていること（アロー関数・`async`/`await`）
 - [開発者ツールと VS Code](../01-setup/index.md) を終えていること（VS Code）
-- [データの作り直し](../../basic/14-data-rebuild/index.md) を終えていること（課題6で、返却予定日・付属品・保管場所の選択・借りる人などのフィールドを使う）
+- [データの作り直し](../../basic/13-data-rebuild/index.md) を終えていること（課題6で、返却予定日・付属品・保管場所の選択・借りる人などのフィールドを使う）
 
 :::
 
