@@ -70,10 +70,38 @@ title: 教員向け導入ガイド
 
 | 使い方 | 扱うページ |
 |---|---|
-| kintone の基本機能だけ | [基本機能編](./basic/index.md) のすべて（短くするなら、アプリアクションを省き、アプリ作成課題の選択課題を減らす） |
+| kintone の基本機能だけ | [基本機能編](./basic/index.md) のすべて（短くするなら、[基本機能編の時間の目安](#基本機能編の時間の目安)の下に挙げたページを省き、アプリ作成課題の選択課題を減らす） |
 | JavaScript カスタマイズまで | 基本機能編 → [JavaScript カスタマイズ編](./javascript/index.md)。[アプリ拡張課題](./aws/07-app-extension/index.md) を必須1（JavaScript）だけで行わせてもよい |
 | kintone と AWS の連携が中心 | 基本機能編 → JavaScript カスタマイズ編の基礎（[開発者ツールと VS Code](./javascript/01-setup/index.md)〜[JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)）→ [REST API・AWS連携編](./aws/index.md)。アプリ拡張課題は必須2（AWS）だけで行わせてもよい |
 | ハッカソンだけ | 基本機能編を終えた受講者に、[ハッカソン編](./hackathon/index.md) を行う。開発のスプリントの回数は[開発の教員向けメモ](./hackathon/04-development/teacher-notes.md)を参照 |
+
+### 基本機能編の時間の目安
+
+初学者がペアで、各ページの説明・デモ・課題まで授業内で行い、レポートは宿題にする場合の目安です。実機で通して測った時間ではありません。事前準備で教員が通したときの時間をもとに調整してください。
+
+| ページ | 目安 |
+|---|---|
+| [ノーコード・ローコードとは](./basic/01-no-code-low-code/index.md) | 20分 |
+| [kintone の基本](./basic/02-kintone-basics/index.md) | 30分 |
+| [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md) | 70分 |
+| [フィールドの型を見直す](./basic/04-field-types/index.md) | 80分（Excel での置換と読み込みのやり直しで、人によって差が出やすい） |
+| [レコードの操作・コメント・変更履歴](./basic/05-record-operations/index.md) | 45分 |
+| [ビュー・グラフ](./basic/06-views-and-graphs/index.md) | 60分 |
+| [通知・リマインダー](./basic/07-reminders/index.md) | 30分（通知が届くのを待つ間は、先へ進める） |
+| [アクセス権](./basic/08-permissions/index.md) | 45分 |
+| [プロセス管理](./basic/09-process-management/index.md) | 70分 |
+| [ルックアップ・関連レコード](./basic/10-lookup/index.md) | 75分（マスタのアプリを2つ作る） |
+| [アプリアクション](./basic/11-app-actions/index.md) | 35分 |
+| [テーブル](./basic/12-tables/index.md) | 40分 |
+| [計算フィールド](./basic/13-calculated-fields/index.md) | 40分 |
+| [データの作り直し](./basic/14-data-rebuild/index.md) | 50分（ステータスのやり直しをペアで行う） |
+| [アプリ作成課題](./basic/15-app-assignment/index.md) | 2コマ（ステップ1・2） |
+
+01〜14 の合計は約690分（約7.7コマ）で、アプリ作成課題を含めると約10コマです。遅れが出たときは、次のどれかで調整します。
+
+- [レコードの操作・コメント・変更履歴](./basic/05-record-operations/index.md)を省く（後のページの前提になっていない）
+- [ルックアップ・関連レコード](./basic/10-lookup/index.md)の品目アプリを宿題にする
+- [アプリアクション](./basic/11-app-actions/index.md)を省く
 
 ### 90分 × 28コマでの割り振り例
 
@@ -81,8 +109,14 @@ title: 教員向け導入ガイド
 
 | コマ | 扱うページ |
 |---|---|
-| 1〜7 | 基本機能編：[ノーコード・ローコードとは](./basic/01-no-code-low-code/index.md)〜[アプリアクション](./basic/11-app-actions/index.md)（合わせて7コマほど。1つの回を2コマにまたがって進めることがある。[フィールドの型を見直す](./basic/04-field-types/index.md)は、[アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)と同じコマか、その次のコマの前半で扱う） |
-| 8 | 基本機能編：[テーブル](./basic/12-tables/index.md)・[計算フィールド](./basic/13-calculated-fields/index.md)・[データの作り直し](./basic/14-data-rebuild/index.md) |
+| 1 | 基本機能編：[ノーコード・ローコードとは](./basic/01-no-code-low-code/index.md)・[kintone の基本](./basic/02-kintone-basics/index.md)・[アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)（演習①②） |
+| 2 | 基本機能編：[アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)（演習③）・[フィールドの型を見直す](./basic/04-field-types/index.md) |
+| 3 | 基本機能編：[フィールドの型を見直す](./basic/04-field-types/index.md)（残り）・[レコードの操作・コメント・変更履歴](./basic/05-record-operations/index.md) |
+| 4 | 基本機能編：[ビュー・グラフ](./basic/06-views-and-graphs/index.md)・[通知・リマインダー](./basic/07-reminders/index.md) |
+| 5 | 基本機能編：[アクセス権](./basic/08-permissions/index.md)・[プロセス管理](./basic/09-process-management/index.md) |
+| 6 | 基本機能編：[ルックアップ・関連レコード](./basic/10-lookup/index.md) |
+| 7 | 基本機能編：[アプリアクション](./basic/11-app-actions/index.md)・[テーブル](./basic/12-tables/index.md)・[計算フィールド](./basic/13-calculated-fields/index.md) |
+| 8 | 基本機能編：[データの作り直し](./basic/14-data-rebuild/index.md)（残りの時間は、遅れている人の追いつきに使う） |
 | 9〜10 | 基本機能編：[アプリ作成課題](./basic/15-app-assignment/index.md)（1コマ目にステップ1、2コマ目にステップ2） |
 | 11 | [開発者ツールと VS Code](./javascript/01-setup/index.md)・[JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md)、[Node.js で一括登録](./aws/02-nodejs/index.md)の演習①（Node.js の準備）、[AWS・Slack の準備](./aws/03-setup/index.md) |
 | 12 | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) |
