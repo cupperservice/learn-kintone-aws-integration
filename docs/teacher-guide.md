@@ -37,7 +37,7 @@ title: 教員向け導入ガイド
 | 基本機能編 | [フィールドの型を見直す](./basic/04-field-types/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md) |
 | 基本機能編 | [ビュー・グラフ](./basic/05-views-and-graphs/index.md) | [フィールドの型を見直す](./basic/04-field-types/index.md) |
 | 基本機能編 | [通知・リマインダー](./basic/06-reminders/index.md) | [ビュー・グラフ](./basic/05-views-and-graphs/index.md) |
-| 基本機能編 | [アクセス権](./basic/07-permissions/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)<br />[ビュー・グラフ](./basic/05-views-and-graphs/index.md) |
+| 基本機能編 | [アクセス権](./basic/07-permissions/index.md) | [アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)<br />[ビュー・グラフ](./basic/05-views-and-graphs/index.md)・[通知・リマインダー](./basic/06-reminders/index.md) |
 | 基本機能編 | [プロセス管理](./basic/08-process-management/index.md) | [アクセス権](./basic/07-permissions/index.md)<br />[ビュー・グラフ](./basic/05-views-and-graphs/index.md)・[通知・リマインダー](./basic/06-reminders/index.md) |
 | 基本機能編 | [ルックアップ・関連レコード](./basic/09-lookup/index.md) | [プロセス管理](./basic/08-process-management/index.md)<br />[アクセス権](./basic/07-permissions/index.md) |
 | 基本機能編 | [アプリアクション](./basic/10-app-actions/index.md) | [フィールドの型を見直す](./basic/04-field-types/index.md)<br />[アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)（ペアの相手の招待） |
