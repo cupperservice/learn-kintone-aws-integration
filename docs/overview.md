@@ -43,7 +43,7 @@ JavaScript の基礎（変数・関数・配列・条件分岐・JSON・非同�
 | 編 | ページ数 | 狙い |
 |---|---|---|
 | [1. 基本機能編](./basic/index.md) | 14 | 部活動・サークルの備品貸出管理など、身近な題材のアプリをクラス全体で作りながら kintone の標準機能を一通り習得する。最後に、自分で決めた題材のアプリを一から作る |
-| [2. JavaScript カスタマイズ編](./javascript/index.md) | 3 | JavaScript で、kintone の画面に自動入力・入力チェック・ボタンなどを加える |
+| [2. JavaScript カスタマイズ編](./javascript/index.md) | 6 | JavaScript で、kintone の画面に自動入力・入力チェック・ボタン・日数の表示・独自の一覧などを加える |
 | [3. REST API・AWS連携編](./aws/index.md) | 7 | REST API・Webhook を学び、AWS（Lambda、API Gateway、EventBridge など）と連携させて通知や外部データ連携を作る。最後に、自分のアプリを拡張する |
 | [4. ハッカソン・課題解決編](./hackathon/index.md) | 6 | 学習者自身が選んだ「困りごと」を題材に、3人1組のチームで企画・開発・発表を行う |
 

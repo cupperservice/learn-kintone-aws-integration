@@ -48,7 +48,10 @@ title: 教員向け導入ガイド
 | 基本機能編 | [アプリ作成課題](./basic/15-app-assignment/index.md) | 必須課題：[アプリ作成と CSV の読み込み](./basic/03-introduction/index.md)・[フィールドの型を見直す](./basic/04-field-types/index.md)・[ビュー・グラフ](./basic/06-views-and-graphs/index.md)・[プロセス管理](./basic/09-process-management/index.md) |
 | JavaScript カスタマイズ編 | [カスタマイズ入門（イベント）](./javascript/01-events/index.md) | [JavaScript カスタマイズ編の前提知識](./javascript/index.md#前提知識)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
 | JavaScript カスタマイズ編 | [自動入力・入力チェック](./javascript/02-auto-input/index.md) | [カスタマイズ入門（イベント）](./javascript/01-events/index.md)<br />[プロセス管理](./basic/09-process-management/index.md)<br />[アクセス権](./basic/08-permissions/index.md) |
-| JavaScript カスタマイズ編 | [UI カスタマイズ](./javascript/03-ui/index.md) | [カスタマイズ入門（イベント）](./javascript/01-events/index.md)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
+| JavaScript カスタマイズ編 | [入力中の画面の制御](./javascript/03-field-control/index.md) | [自動入力・入力チェック](./javascript/02-auto-input/index.md) |
+| JavaScript カスタマイズ編 | [UI カスタマイズ](./javascript/04-ui/index.md) | [カスタマイズ入門（イベント）](./javascript/01-events/index.md)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
+| JavaScript カスタマイズ編 | [今日の日付を使う表示](./javascript/05-dates/index.md) | [UI カスタマイズ](./javascript/04-ui/index.md)<br />[自動入力・入力チェック](./javascript/02-auto-input/index.md) |
+| JavaScript カスタマイズ編 | [カスタマイズビューと外部ライブラリ](./javascript/06-custom-view/index.md) | [今日の日付を使う表示](./javascript/05-dates/index.md)<br />[UI カスタマイズ](./javascript/04-ui/index.md)<br />[計算フィールド](./basic/13-calculated-fields/index.md)・[データの作り直し](./basic/14-data-rebuild/index.md) |
 | REST API・AWS連携編 | [REST API](./aws/01-rest-api/index.md) | [JavaScript カスタマイズ編の前提知識](./javascript/index.md#前提知識)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
 | REST API・AWS連携編 | [Node.js で一括登録](./aws/02-nodejs/index.md) | [REST API](./aws/01-rest-api/index.md) |
 | REST API・AWS連携編 | [AWS・Slack の準備](./aws/03-setup/index.md) | なし |
@@ -100,9 +103,9 @@ title: 教員向け導入ガイド
 - [ルックアップ・関連レコード](./basic/10-lookup/index.md)の品目アプリを宿題にする
 - [アプリアクション](./basic/11-app-actions/index.md)を省く
 
-### 90分 × 27コマでの割り振り例
+### 90分 × 30コマでの割り振り例
 
-90分の授業27回で全ページを扱う場合の例です。1コマに複数のページを入れたり、1ページを2コマに分けたりしています。
+90分の授業30回で全ページを扱う場合の例です。1コマに複数のページを入れたり、1ページを2コマに分けたりしています。
 
 | コマ | 扱うページ |
 |---|---|
@@ -118,23 +121,26 @@ title: 教員向け導入ガイド
 | 11 | [Node.js で一括登録](./aws/02-nodejs/index.md)の演習①（Node.js の準備）、[AWS・Slack の準備](./aws/03-setup/index.md) |
 | 12 | [カスタマイズ入門（イベント）](./javascript/01-events/index.md) |
 | 13 | [自動入力・入力チェック](./javascript/02-auto-input/index.md) |
-| 14 | [UI カスタマイズ](./javascript/03-ui/index.md) |
-| 15 | [REST API](./aws/01-rest-api/index.md)・[Node.js で一括登録](./aws/02-nodejs/index.md)（演習②） |
-| 16 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
-| 17 | [定期実行](./aws/05-scheduled/index.md)・[外部データ連携](./aws/06-pipeline/index.md) |
-| 18 | [アプリ拡張課題](./aws/07-app-extension/index.md) |
-| 19 | [チームづくり](./hackathon/01-team-building/index.md) |
-| 20 | [企画](./hackathon/02-planning/index.md) |
-| 21 | [設計](./hackathon/03-design/index.md) |
-| 22〜25 | [開発](./hackathon/04-development/index.md)（1コマ1スプリント。23・24・25コマ目の終わりにチェックポイント） |
-| 26 | [レビューと発表準備](./hackathon/05-review/index.md) |
-| 27 | [最終発表](./hackathon/06-final-presentation/index.md) |
+| 14 | [入力中の画面の制御](./javascript/03-field-control/index.md) |
+| 15 | [UI カスタマイズ](./javascript/04-ui/index.md) |
+| 16 | [今日の日付を使う表示](./javascript/05-dates/index.md) |
+| 17 | [カスタマイズビューと外部ライブラリ](./javascript/06-custom-view/index.md) |
+| 18 | [REST API](./aws/01-rest-api/index.md)・[Node.js で一括登録](./aws/02-nodejs/index.md)（演習②） |
+| 19 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
+| 20 | [定期実行](./aws/05-scheduled/index.md)・[外部データ連携](./aws/06-pipeline/index.md) |
+| 21 | [アプリ拡張課題](./aws/07-app-extension/index.md) |
+| 22 | [チームづくり](./hackathon/01-team-building/index.md) |
+| 23 | [企画](./hackathon/02-planning/index.md) |
+| 24 | [設計](./hackathon/03-design/index.md) |
+| 25〜28 | [開発](./hackathon/04-development/index.md)（1コマ1スプリント。26・27・28コマ目の終わりにチェックポイント） |
+| 29 | [レビューと発表準備](./hackathon/05-review/index.md) |
+| 30 | [最終発表](./hackathon/06-final-presentation/index.md) |
 
 この割り振りでは、毎コマ、そのコマで扱ったページの成果物とレポートを提出させる。アプリ作成課題・アプリ拡張課題では、通常のレポートの代わりに800〜1200字のレポートを書かせる。
 
 ### 評価方法の例
 
-上の27コマの割り振りで評価する場合の例です。
+上の30コマの割り振りで評価する場合の例です。
 
 | 評価対象 | 内容 |
 |---|---|

@@ -16,7 +16,7 @@
 
 ### 講義①: REST API とは
 
-**REST API** は、プログラムから kintone のデータを読んだり書いたりするための窓口です。[UI カスタマイズ](../../javascript/03-ui/index.md)の `kintone.api` も REST API を使っていました。このページでは、kintone の画面の外（自分の PC のターミナル）から呼び出します。
+**REST API** は、プログラムから kintone のデータを読んだり書いたりするための窓口です。[UI カスタマイズ](../../javascript/04-ui/index.md)の `kintone.api` も REST API を使っていました。このページでは、kintone の画面の外（自分の PC のターミナル）から呼び出します。
 
 REST API への頼みごとは、次の3つの組み合わせでできています。
 
@@ -30,7 +30,7 @@ REST API への頼みごとは、次の3つの組み合わせでできていま�
 |---|---|
 | `/k/v1/record.json` | レコード1件 |
 | `/k/v1/records.json` | レコード複数件（取得は何も指定しないと100件まで、`limit` を指定すると1回で500件まで。追加・更新・削除は1回で100件まで） |
-| `/k/v1/records/status.json` | ステータス（[UI カスタマイズ](../../javascript/03-ui/index.md)の一括返却） |
+| `/k/v1/records/status.json` | ステータス（[UI カスタマイズ](../../javascript/04-ui/index.md)の一括返却） |
 
 - それより多くのレコードを取り出すときは、`offset`（何件目から取るか）をずらして何回かに分けて取ります。ただし、`offset` で飛ばせるのは10,000件までです。もっと多いときは、カーソル API という別の方法を使います（この教材では扱いません）。出典：[cybozu developer network「複数のレコードを取得する」](https://cybozu.dev/ja/kintone/docs/rest-api/records/get-records/)
 
@@ -71,7 +71,7 @@ Base64 は**暗号ではありません**。文字を決まったルールで並
 
 #### 4. UI カスタマイズの `kintone.api` は？
 
-[UI カスタマイズ](../../javascript/03-ui/index.md)で使った `kintone.api` は、kintone の画面の中で動き、**画面にログインしている人として**REST API を呼び出します。そのため、トークンもパスワードも書く必要がありませんでした。画面の外（ターミナルや、[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)以降の Lambda）から呼び出すときに、このページの2つの方法のどちらかが必要になります。
+[UI カスタマイズ](../../javascript/04-ui/index.md)で使った `kintone.api` は、kintone の画面の中で動き、**画面にログインしている人として**REST API を呼び出します。そのため、トークンもパスワードも書く必要がありませんでした。画面の外（ターミナルや、[Lambda・Webhook・Slack 通知](../04-lambda-webhook/index.md)以降の Lambda）から呼び出すときに、このページの2つの方法のどちらかが必要になります。
 
 | どこから呼び出すか | 認証 |
 |---|---|

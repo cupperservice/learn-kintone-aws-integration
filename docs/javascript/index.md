@@ -44,6 +44,9 @@ sidebar_position: 3
 
 1. [カスタマイズ入門（イベント）](./01-events/index.md)
 2. [自動入力・入力チェック](./02-auto-input/index.md)
-3. [UI カスタマイズ](./03-ui/index.md)
+3. [入力中の画面の制御](./03-field-control/index.md)
+4. [UI カスタマイズ](./04-ui/index.md)
+5. [今日の日付を使う表示](./05-dates/index.md)
+6. [カスタマイズビューと外部ライブラリ](./06-custom-view/index.md)
 
 この編で作ったアプリを使って、[REST API・AWS連携編](../aws/index.md) に進みます。
