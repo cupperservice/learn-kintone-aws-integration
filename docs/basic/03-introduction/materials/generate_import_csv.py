@@ -11,7 +11,7 @@
   「アプリ作成と CSV の読み込み」で、すべて文字列（1行）のアプリに読み込み、
   「フィールドの型を見直す」で、表記をそろえて正しい型のフィールドに入れ直す。わざと次の汚れを含めている。
     - 備品名の誤字3件（「アプリ作成と CSV の読み込み」の演習② の手順2で直させる）
-    - カテゴリ・状態の表記ゆれ（DIRTY_CATEGORY・DIRTY_STATUS）
+    - 備品名・カテゴリ・状態の表記ゆれ（DIRTY_NAME・DIRTY_CATEGORY・DIRTY_STATUS）
     - 購入日は「2024/1/5」形式（0 を付けない）。数件だけ「2024年1月5日」形式（WAREKI_STYLE_DATES）
     - 貸出中は「○」と「貸出中」が混ざる
 - 演習用の台帳（学生に配布）: static/kintone/materials/equipment-ledger.xlsx
@@ -19,11 +19,13 @@
 - 教員デモ用の台帳: このディレクトリの 備品台帳_FINAL.xlsx・備品台帳_FINAL2_これが最新.xlsx・備品台帳_FINAL2_佐藤修正版.xlsx
   演習用の台帳と同じ中身を、3つのファイル名で保存したもの（「どれが最新か分からない」のデモ用）。
 - 整えた CSV（学生に配布）: static/kintone/materials/equipment-clean.csv
-  「フィールドの型を見直す」で表記をそろえたあとの、期待する値（購入日は 2024-11-18 形式。備品名の誤字は残している）。
+  「フィールドの型を見直す」で表記をそろえたあとの、期待する値（購入日は 2024-11-18 形式。備品名の誤字も直している）。
   「フィールドの型を見直す」でうまくいかなかった学生や、「Node.js で一括登録」の動作確認に使う。
 - 保管場所の CSV（「ルックアップ・関連レコード」で学生に配布）: static/kintone/materials/locations.csv
   UTF-8（BOM 付き）。保管場所アプリに読み込む7件。場所名は、演習用 CSV の保管場所と同じ書き方にしている。
   建物・開いている時間は架空の値。鍵の管理者（ユーザー選択）は学生ごとに違うので入れない。
+- 品目の CSV（「ルックアップ・関連レコード」で学生に配布）: static/kintone/materials/item-kinds.csv
+  UTF-8（BOM 付き）。品目アプリに読み込む30件（品目名,カテゴリ）。ITEMS_BY_CATEGORY から作る。
 - 失敗する CSV（教員のデモ用）: このディレクトリの equipment-import_失敗例.csv
   整えた CSV と同じ中身を、文字コードを Shift-JIS に、購入日を「2024年4月1日」形式にしている。
 - 返却予定日の CSV（「ビュー・グラフ」で学生に配布）: static/kintone/materials/return-dates.csv
@@ -56,6 +58,7 @@ FAILING_CSV = MATERIALS_DIR / "equipment-import_失敗例.csv"
 RETURN_DATES_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "return-dates.csv"
 REIMPORT_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-reimport.csv"
 LOCATIONS_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "locations.csv"
+ITEM_KINDS_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "item-kinds.csv"
 LEDGER_XLSX = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-ledger.xlsx"
 CLEAN_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-clean.csv"
 DEMO_LEDGER_FILENAMES = [
@@ -150,6 +153,12 @@ DIRTY_CATEGORY = {
     "楽器": [("楽器類", 4)],
     "備品": [("その他備品", 3)],
 }
+# 備品名の表記ゆれ（誤字の行とは重ねない）。ほかの汚れの行選びを変えないよう、別の乱数（DIRTY_SEED + 1）で選ぶ
+DIRTY_NAME = {
+    "サッカーボール": [("サッカー用ボール", 2)],
+    "バスケットボール": [("バスケボール", 2)],
+    "折りたたみ椅子": [("折り畳み椅子", 2)],
+}
 DIRTY_STATUS = {
     "良好": [("良い", 6)],
     "紛失": [("なくした", 2)],
@@ -213,6 +222,14 @@ def make_dirty(rows):
     written_out = set(rng.sample(on_loan_rows, ON_LOAN_WRITTEN_OUT))
     for i in on_loan_rows:
         dirty[i][6] = "貸出中" if i in written_out else "○"
+
+    name_rng = random.Random(DIRTY_SEED + 1)
+    for clean, variants in DIRTY_NAME.items():
+        for variant, count in variants:
+            candidates = [i for i, row in enumerate(rows) if row[0] == clean]
+            assert len(candidates) >= count, f"{clean} の行が足りない"
+            for i in name_rng.sample(candidates, count):
+                dirty[i][0] = variant
     return [tuple(row) for row in dirty]
 
 
@@ -271,6 +288,17 @@ def write_locations_csv():
         for name, (building, hours) in LOCATIONS.items():
             writer.writerow([name, building, hours])
     print(f"生成しました: {LOCATIONS_CSV}")
+
+
+def write_item_kinds_csv():
+    ITEM_KINDS_CSV.parent.mkdir(parents=True, exist_ok=True)
+    with open(ITEM_KINDS_CSV, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["品目名", "カテゴリ"])
+        for category, items in ITEMS_BY_CATEGORY.items():
+            for item in items:
+                writer.writerow([item, category])
+    print(f"生成しました: {ITEM_KINDS_CSV}")
 
 
 def write_csv(path, rows, encoding, format_date):
@@ -332,11 +360,14 @@ def main():
     dirty_rows = make_dirty(rows)
     write_dirty_csv(EXERCISE_CSV, dirty_rows)
     write_ledgers(dirty_rows)
-    write_csv(CLEAN_CSV, rows, "utf-8-sig", lambda d: d.isoformat())
-    write_csv(FAILING_CSV, rows, "shift_jis", lambda d: f"{d.year}年{d.month}月{d.day}日")
+    # 整えた CSV では誤字も直す（備品名が品目アプリの品目名と一致するように）
+    clean_rows = [(TYPO_FIXES.get(row[0], row[0]),) + tuple(row[1:]) for row in rows]
+    write_csv(CLEAN_CSV, clean_rows, "utf-8-sig", lambda d: d.isoformat())
+    write_csv(FAILING_CSV, clean_rows, "shift_jis", lambda d: f"{d.year}年{d.month}月{d.day}日")
     write_return_dates_csv(rows, args.lesson_date)
     write_reimport_csv(rows)
     write_locations_csv()
+    write_item_kinds_csv()
 
 
 if __name__ == "__main__":

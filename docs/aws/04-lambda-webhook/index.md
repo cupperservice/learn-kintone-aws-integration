@@ -433,7 +433,7 @@ export const handler = async (event) => {
 
 #### 発展課題
 
-[ルックアップ・関連レコード](../../basic/09-lookup/index.md)で作った修理依頼アプリにも、同じ API Gateway の URL を送信先にした Webhook（「レコードの追加」）を設定し、修理依頼が登録されたら「修理依頼: (備品名)（(依頼内容)）」を Slack に送る。同じ Lambda 関数で受けるので、修理依頼アプリのアプリ ID を環境変数 `REPAIR_APP_ID` に置き、アプリの確認を「`KINTONE_APP_ID` か `REPAIR_APP_ID` なら通す」形に変える。どちらのアプリから届いたかは、`webhook.app.id` で見分ける。
+[アプリアクション](../../basic/10-app-actions/index.md)で作った修理依頼アプリにも、同じ API Gateway の URL を送信先にした Webhook（「レコードの追加」）を設定し、修理依頼が登録されたら「修理依頼: (備品名)（(依頼内容)）」を Slack に送る。同じ Lambda 関数で受けるので、修理依頼アプリのアプリ ID を環境変数 `REPAIR_APP_ID` に置き、アプリの確認を「`KINTONE_APP_ID` か `REPAIR_APP_ID` なら通す」形に変える。どちらのアプリから届いたかは、`webhook.app.id` で見分ける。
 
 ### 終了前チェック
 
