@@ -51,7 +51,8 @@ title: 教員向け導入ガイド
 | JavaScript カスタマイズ編 | [入力中の画面の制御](./javascript/03-field-control/index.md) | [自動入力・入力チェック](./javascript/02-auto-input/index.md) |
 | JavaScript カスタマイズ編 | [UI カスタマイズ](./javascript/04-ui/index.md) | [カスタマイズ入門（イベント）](./javascript/01-events/index.md)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
 | JavaScript カスタマイズ編 | [今日の日付を使う表示](./javascript/05-dates/index.md) | [UI カスタマイズ](./javascript/04-ui/index.md)<br />[自動入力・入力チェック](./javascript/02-auto-input/index.md) |
-| JavaScript カスタマイズ編 | [カスタマイズビューと外部ライブラリ](./javascript/06-custom-view/index.md) | [今日の日付を使う表示](./javascript/05-dates/index.md)<br />[UI カスタマイズ](./javascript/04-ui/index.md)<br />[計算フィールド](./basic/13-calculated-fields/index.md)・[データの作り直し](./basic/14-data-rebuild/index.md) |
+| JavaScript カスタマイズ編 | [貸出履歴を別のアプリに残す](./javascript/06-loan-history/index.md) | [UI カスタマイズ](./javascript/04-ui/index.md)<br />[自動入力・入力チェック](./javascript/02-auto-input/index.md)<br />[ルックアップ・関連レコード](./basic/10-lookup/index.md) |
+| JavaScript カスタマイズ編 | [カスタマイズビューと外部ライブラリ](./javascript/07-custom-view/index.md) | [今日の日付を使う表示](./javascript/05-dates/index.md)<br />[UI カスタマイズ](./javascript/04-ui/index.md)<br />[計算フィールド](./basic/13-calculated-fields/index.md)・[データの作り直し](./basic/14-data-rebuild/index.md) |
 | REST API・AWS連携編 | [REST API](./aws/01-rest-api/index.md) | [JavaScript カスタマイズ編の前提知識](./javascript/index.md#前提知識)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
 | REST API・AWS連携編 | [Node.js で一括登録](./aws/02-nodejs/index.md) | [REST API](./aws/01-rest-api/index.md) |
 | REST API・AWS連携編 | [AWS・Slack の準備](./aws/03-setup/index.md) | なし |
@@ -103,9 +104,9 @@ title: 教員向け導入ガイド
 - [ルックアップ・関連レコード](./basic/10-lookup/index.md)の品目アプリを宿題にする
 - [アプリアクション](./basic/11-app-actions/index.md)を省く
 
-### 90分 × 30コマでの割り振り例
+### 90分 × 31コマでの割り振り例
 
-90分の授業30回で全ページを扱う場合の例です。1コマに複数のページを入れたり、1ページを2コマに分けたりしています。
+90分の授業31回で全ページを扱う場合の例です。1コマに複数のページを入れたり、1ページを2コマに分けたりしています。
 
 | コマ | 扱うページ |
 |---|---|
@@ -124,23 +125,24 @@ title: 教員向け導入ガイド
 | 14 | [入力中の画面の制御](./javascript/03-field-control/index.md) |
 | 15 | [UI カスタマイズ](./javascript/04-ui/index.md) |
 | 16 | [今日の日付を使う表示](./javascript/05-dates/index.md) |
-| 17 | [カスタマイズビューと外部ライブラリ](./javascript/06-custom-view/index.md) |
-| 18 | [REST API](./aws/01-rest-api/index.md)・[Node.js で一括登録](./aws/02-nodejs/index.md)（演習②） |
-| 19 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
-| 20 | [定期実行](./aws/05-scheduled/index.md)・[外部データ連携](./aws/06-pipeline/index.md) |
-| 21 | [アプリ拡張課題](./aws/07-app-extension/index.md) |
-| 22 | [チームづくり](./hackathon/01-team-building/index.md) |
-| 23 | [企画](./hackathon/02-planning/index.md) |
-| 24 | [設計](./hackathon/03-design/index.md) |
-| 25〜28 | [開発](./hackathon/04-development/index.md)（1コマ1スプリント。26・27・28コマ目の終わりにチェックポイント） |
-| 29 | [レビューと発表準備](./hackathon/05-review/index.md) |
-| 30 | [最終発表](./hackathon/06-final-presentation/index.md) |
+| 17 | [貸出履歴を別のアプリに残す](./javascript/06-loan-history/index.md) |
+| 18 | [カスタマイズビューと外部ライブラリ](./javascript/07-custom-view/index.md) |
+| 19 | [REST API](./aws/01-rest-api/index.md)・[Node.js で一括登録](./aws/02-nodejs/index.md)（演習②） |
+| 20 | [Lambda・Webhook・Slack 通知](./aws/04-lambda-webhook/index.md) |
+| 21 | [定期実行](./aws/05-scheduled/index.md)・[外部データ連携](./aws/06-pipeline/index.md) |
+| 22 | [アプリ拡張課題](./aws/07-app-extension/index.md) |
+| 23 | [チームづくり](./hackathon/01-team-building/index.md) |
+| 24 | [企画](./hackathon/02-planning/index.md) |
+| 25 | [設計](./hackathon/03-design/index.md) |
+| 26〜29 | [開発](./hackathon/04-development/index.md)（1コマ1スプリント。27・28・29コマ目の終わりにチェックポイント） |
+| 30 | [レビューと発表準備](./hackathon/05-review/index.md) |
+| 31 | [最終発表](./hackathon/06-final-presentation/index.md) |
 
 この割り振りでは、毎コマ、そのコマで扱ったページの成果物とレポートを提出させる。アプリ作成課題・アプリ拡張課題では、通常のレポートの代わりに800〜1200字のレポートを書かせる。
 
 ### 評価方法の例
 
-上の30コマの割り振りで評価する場合の例です。
+上の31コマの割り振りで評価する場合の例です。
 
 | 評価対象 | 内容 |
 |---|---|

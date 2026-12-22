@@ -47,6 +47,7 @@ sidebar_position: 3
 3. [入力中の画面の制御](./03-field-control/index.md)
 4. [UI カスタマイズ](./04-ui/index.md)
 5. [今日の日付を使う表示](./05-dates/index.md)
-6. [カスタマイズビューと外部ライブラリ](./06-custom-view/index.md)
+6. [貸出履歴を別のアプリに残す](./06-loan-history/index.md)
+7. [カスタマイズビューと外部ライブラリ](./07-custom-view/index.md)
 
 この編で作ったアプリを使って、[REST API・AWS連携編](../aws/index.md) に進みます。
