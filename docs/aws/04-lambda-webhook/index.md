@@ -15,6 +15,7 @@
 - kintone の Webhook の仕組み（REST API との違い）を説明し、アプリに設定できる
 - API Gateway の役割（外部からの HTTP リクエストを受け付けて Lambda を呼び出す）を説明し、kintone の Webhook を受信する仕組みを構築できる
 - Lambda から Slack Incoming Webhooks を使ってメッセージを送信でき、通知の自動化がもたらす運用上の価値を説明できる
+- 誰でも呼べる窓口で届いたデータを確かめてから使い、実際のシステムで必要な守り方を説明できる
 
 このページでは、次の流れを1つずつ組み立てます。
 
@@ -255,6 +256,27 @@ const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
 - 値は Lambda の画面で見えるので、環境変数の画面をスクリーンショットに写さないようにします。
 - [定期実行](../05-scheduled/index.md)の API トークンも、同じように環境変数に置きます。
 
+### 講義④: 公開した窓口を守る
+
+演習③で作った API Gateway の URL は、セキュリティを「オープン」にしたので、**URL を知っていれば誰でも呼べます**。kintone 以外の誰かが、でたらめなデータを送ってくることもありえます。授業では「URL を人に見せない」で守りますが、実際のシステムでは、それだけに頼りません。
+
+#### 1. 演習で行うこと：届いた中身を確かめる
+
+届いたデータを、そのまま信じて使わないようにします。演習④では、**想定したアプリから届いたか**（`webhook.app.id` が備品貸出管理のアプリ ID か）を確かめ、違えば Slack に送らずに、理由をログに残して終えます。届いた操作の種類（`type`）が想定外なら送らない処理も、演習④で書きます。
+
+アプリ ID は、kintone でアプリを開いたときの URL の `/k/` のあとの数字です（`https://○○.cybozu.com/k/12/` なら `12`）。秘密の値ではありませんが、学生ごとに違うので、環境変数 `KINTONE_APP_ID` に置きます。
+
+#### 2. 知っておくこと：実際のシステムで使うなら
+
+| 守り方 | 内容 | この教材では |
+|---|---|---|
+| 送り主を確かめる | 送り主と自分だけが知っている値（トークンや署名）を確かめる、API Gateway の認証を使う、など。どの方法が使えるかは、送り主のサービスの仕様で確かめる | 扱わない（URL を見せないことで代わりにする） |
+| 届いた中身を確かめる | 想定したアプリ・操作か、値の形が正しいかを確かめ、おかしければ処理しない | 演習④で、アプリと操作の種類を確かめる |
+| ログに秘密を残さない | Slack の URL や API トークンを `console.log` しない。エラーメッセージにも入れない | 講義③の2の `sendSlack` で行っている |
+| 鍵の置き場所を選ぶ | 環境変数は Lambda の画面から見える。実際のシステムでは、鍵を保管する専用のサービス（AWS Secrets Manager など）を使うことが多い | 環境変数に置く |
+| 権限を小さくする | API トークンには、必要な権限だけを付ける | [定期実行](../05-scheduled/index.md)で、レコード閲覧だけのトークンを作る |
+| 使い終わったら止める | 使わなくなった Webhook・API トークン・Slack の URL を、無効化・削除する | [最終発表](../../hackathon/06-final-presentation/index.md#授業の終わりの後片付け)の後片付けで行う |
+
 ### 早見表
 
 | 書き方・用語・操作 | 意味 |
@@ -268,6 +290,7 @@ const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
 | 「モニタリング」→「CloudWatch Logs を表示」 | 実行の記録を見る |
 | Webhook | kintone で何かが起きたときに、kintone から指定した URL へ知らせる仕組み |
 | `type` | 起きたことの種類（`ADD_RECORD`・`UPDATE_RECORD`・`UPDATE_STATUS` など） |
+| `webhook.app.id` | Webhook を送ってきたアプリの ID。想定したアプリから届いたかを確かめるのに使う |
 | アプリの設定 →「Webhook」 | 送信先の URL と、送信する条件を設定する。送信先は複数登録できる |
 | API Gateway | インターネットからの呼び出しを受け付けて、Lambda に渡す窓口 |
 | エンドポイント URL | API Gateway が用意する、呼び出し先の URL |
@@ -340,13 +363,15 @@ Lambda のコードは、演習②で書いたものをそのまま使います�
 演習①〜③で作った Lambda 関数を拡張し、kintone で**貸出申請・貸し出し・返却（ステータスの更新）**や、新しい備品の登録（レコードの追加）が行われたときに、自分の Slack チャンネルへ通知メッセージを送る。[プロセス管理](../../basic/07-process-management/index.md)で作った流れ（貸出可能 → 申請中 → 貸出中 → 貸出可能）に合わせて、ステータスごとにメッセージを変えます。
 
 1. kintone の Webhook の設定で、通知を送信する条件に「ステータスの更新」も追加する。
-2. 教員から配布された、自分のチャンネル用の Incoming Webhook URL を、演習①で作った関数の環境変数 `SLACK_WEBHOOK_URL` に設定する（講義③の3）。
+2. 教員から配布された、自分のチャンネル用の Incoming Webhook URL を、演習①で作った関数の環境変数 `SLACK_WEBHOOK_URL` に設定する（講義③の3）。あわせて、環境変数 `KINTONE_APP_ID` に、備品貸出管理のアプリ ID を設定する（講義④の1）。
 3. Lambda のコードを以下の雛形に置き換えて完成させ、「Deploy」を押す。
 4. ペアの相手に「申請する」を押してもらい、自分が「貸し出す」、相手が「返却する」と進めて、ステータスごとに違うメッセージが Slack に届くことを確認する。
 
 ```js
 // Slack の Incoming Webhook URL（環境変数から読む）
 const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL;
+// 備品貸出管理のアプリ ID（環境変数から読む）
+const KINTONE_APP_ID = process.env.KINTONE_APP_ID;
 
 // Slack に送る。送れなかったとき（HTTP のステータスが 200 番台でないとき）はエラーにする
 const sendSlack = async (text) => {
@@ -366,6 +391,12 @@ export const handler = async (event) => {
     ? Buffer.from(event.body, 'base64').toString('utf-8')
     : event.body;
   const webhook = JSON.parse(bodyText);
+
+  // TODO: 届いたデータのアプリ ID（webhook.app?.id）が KINTONE_APP_ID と違えば、
+  //       理由とアプリ ID を console.log して、Slack に送らずに return { statusCode: 200, body: 'skip' }; で終える
+  //       ヒント: 2つの型をそろえて比べるため、String(webhook.app?.id) として比べる
+  //       （ほかのアプリや、kintone 以外から届いたデータには、備品名がないことがある。だから備品名を読む前に確かめる）
+
   const itemName = webhook.record.備品名.value;
 
   // TODO: webhook.type が 'ADD_RECORD' なら「新しい備品が登録されました: (備品名)」というメッセージを作る
@@ -396,15 +427,18 @@ export const handler = async (event) => {
 
 最後の `try`〜`catch` で、「通知した」「通知に失敗した」が CloudWatch Logs で見分けられるようにしています（「通知しなかった」ときは、その前の `return` で `skip` を返します）。
 
+アプリの確認を書いたら、Lambda の「テスト」で、演習②のテストイベント（`app` が入っていない）を実行してみてください。Slack には送られず、ログに「通知しない理由」が出れば、確認が働いています。
+
 「返却予定日が近いものを知らせる」通知は、操作ではなく日付がきっかけになるため、Webhook ではできません。[定期実行](../05-scheduled/index.md)で作ります。
 
 #### 発展課題
 
-[ルックアップ・関連レコード](../../basic/08-lookup/index.md)で作った修理依頼アプリにも、同じ API Gateway の URL を送信先にした Webhook（「レコードの追加」）を設定し、修理依頼が登録されたら「修理依頼: (備品名)（(依頼内容)）」を Slack に送る。同じ Lambda 関数で、届いたデータに「依頼内容」フィールドがあるか（`webhook.record.依頼内容`）で、どちらのアプリから届いたかを見分ける。
+[ルックアップ・関連レコード](../../basic/08-lookup/index.md)で作った修理依頼アプリにも、同じ API Gateway の URL を送信先にした Webhook（「レコードの追加」）を設定し、修理依頼が登録されたら「修理依頼: (備品名)（(依頼内容)）」を Slack に送る。同じ Lambda 関数で受けるので、修理依頼アプリのアプリ ID を環境変数 `REPAIR_APP_ID` に置き、アプリの確認を「`KINTONE_APP_ID` か `REPAIR_APP_ID` なら通す」形に変える。どちらのアプリから届いたかは、`webhook.app.id` で見分ける。
 
 ### 終了前チェック
 
 - [ ] 作成・変更したリソースのリージョンが `us-east-1` になっている
+- [ ] Lambda のコードの中に、Slack の URL が直接書かれていない。`console.log` で URL を出していない
 - [ ] EC2・RDS・NAT Gateway などを作成していない
 
 ### 成果物と完了条件

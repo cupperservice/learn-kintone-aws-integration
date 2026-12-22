@@ -46,6 +46,12 @@ console.log('備品名:', webhook.record.備品名.value);
 #### 演習④
 
 ```js
+if (String(webhook.app?.id) !== KINTONE_APP_ID) {
+  console.log('想定していないアプリからのデータなので、通知しません。アプリ ID:', webhook.app?.id);
+  return { statusCode: 200, body: 'skip' };
+}
+const itemName = webhook.record.備品名.value;
+
 let message = '';
 if (webhook.type === 'ADD_RECORD') {
   message = `新しい備品が登録されました: ${itemName}`;
@@ -67,11 +73,13 @@ if (message === '') {
 }
 ```
 
-- 上記のように、想定外の `type` のときは Slack に送らずに終える処理まで書けていれば十分。
+- 上記のように、想定外のアプリ・想定外の `type` のときは Slack に送らずに終える処理まで書けていれば十分。
+- アプリの確認（講義④）：Webhook の本文の `app.id` が文字列か数値かを、事前準備の CloudWatch Logs で確かめておく。雛形では `String(…)` でそろえているので、どちらでも動く。`app` のない演習②のテストイベントで「通知しない」ログが出ることを、学生に確かめさせる。想定外の呼び出しに `403` などを返す書き方もあるが、通知しない場合を `skip` にそろえた方が初学者にはログが読みやすいので、`200` にしている。
+- 環境変数 `KINTONE_APP_ID` を設定し忘れると、すべての通知が `skip` になる。「何も届かない」学生は、まずログの「通知しません。アプリ ID: …」を確かめさせる。
 - 雛形の最後の `try`〜`catch` と `sendSlack` は配布済み。わざと環境変数 `SLACK_WEBHOOK_URL` の値の末尾を1文字消して動かし、CloudWatch Logs に「通知に失敗しました（ステータス 4xx）」が出ることを見せると、「`fetch` はエラーでも例外を投げない」「だから `response.ok` を確かめる」が実感できる（見せたあとは値を戻す）。ステータスの番号は Slack の返し方によるので、事前に確かめておく。
 - kintone の Webhook は、送信先がエラーを返しても送り直さない。失敗したかどうかは CloudWatch Logs で確かめる、と説明する。
 - 「貸出可能」には、返却・却下・登録する のどれでも入る。kintone のヘルプでは、ステータスの更新の本文に、押したアクション（`webhook.action.value`）・前のステータス（`webhook.status.value`）・新しいステータス（`webhook.nextStatus.value`）も入ることになっている（事前準備で実際のログを確かめる）。どのアクションで来たかまで分けたい学生には、CloudWatch Logs で本文全体を見て、これを探させる発展として扱う。
-- 発展課題の解答例：`type` で分ける前に `` if (webhook.record.依頼内容) { message = `修理依頼: ${itemName}（${webhook.record.依頼内容.value}）`; } `` のように分岐する。修理依頼アプリには「借りる人」がないので、`webhook.record.借りる人` を読む処理より先に判定する。
+- 発展課題の解答例：アプリの確認を `const appId = String(webhook.app?.id); if (appId !== KINTONE_APP_ID && appId !== process.env.REPAIR_APP_ID) { … skip … }` に変え、`type` で分ける前に `` if (appId === process.env.REPAIR_APP_ID) { message = `修理依頼: ${itemName}（${webhook.record.依頼内容.value}）`; } `` のように分岐する。修理依頼アプリには「借りる人」がないので、`webhook.record.借りる人` を読む処理より先に判定する。
 
 ### 話す際のポイント
 
@@ -98,7 +106,13 @@ if (message === '') {
 - 演習を API Gateway で行う理由は、「トリガーをきっかけに関数が動く」という Lambda の基本の形（[定期実行](../05-scheduled/index.md)も同じ形）を学ぶため、と説明する。Web Functions は Learner Lab でも使えるので、演習④まで終わった学生には試させてよい。
 - 違いの要点は「窓口が別（API Gateway）か内蔵か」と「呼ばれるたびに動く関数か、待ち受け続けるサーバーか」。課金も、Web Functions は CPU が実際に動いた時間とメモリに対してかかる（待ち時間には CPU 分がかからない）。
 - Web Functions のログは CloudWatch Logs のロググループ `/aws/lambda/web/関数名` に出る（Event Functions の `/aws/lambda/関数名` とは場所が違う）。デモでログを見せるときに注意する。
-- 「Application-managed authentication」は Lambda 側で認証しない設定（誰でも呼べる）。本番で Webhook を受けるなら、送信元の署名やトークンをコードで確かめる必要があることに触れてもよい。
+- 「Application-managed authentication」は Lambda 側で認証しない設定（誰でも呼べる）。本番で Webhook を受けるなら送り主を確かめる必要があることは、講義④で扱う。
+
+#### 公開した窓口を守る（講義④）
+
+- 演習で書くのは「届いた中身を確かめる」（アプリと `type`）だけ。表のほかの行は知識として紹介し、深入りしない。
+- 「送り主を確かめる」で、kintone の Webhook が署名や独自ヘッダーを付けられるかは、学生ページでは断定していない。説明する場合は、授業前に kintone のヘルプで現在の仕様を確かめる。
+- アプリ ID の確認は、送り主の確認の代わりにはならない（アプリ ID は秘密ではなく、誰でも同じ形のデータを作れる）。「間違って届いたデータで、変な通知を流さない」ための確認だと説明する。
 
 #### Slack 通知（講義③・演習④）
 
