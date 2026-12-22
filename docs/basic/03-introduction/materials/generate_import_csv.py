@@ -21,6 +21,9 @@
 - 整えた CSV（学生に配布）: static/kintone/materials/equipment-clean.csv
   「フィールドの型を見直す」で表記をそろえたあとの、期待する値（購入日は 2024-11-18 形式。備品名の誤字は残している）。
   「フィールドの型を見直す」でうまくいかなかった学生や、「Node.js で一括登録」の動作確認に使う。
+- 保管場所の CSV（「ルックアップ・関連レコード」で学生に配布）: static/kintone/materials/locations.csv
+  UTF-8（BOM 付き）。保管場所アプリに読み込む7件。場所名は、演習用 CSV の保管場所と同じ書き方にしている。
+  建物・開いている時間は架空の値。鍵の管理者（ユーザー選択）は学生ごとに違うので入れない。
 - 失敗する CSV（教員のデモ用）: このディレクトリの equipment-import_失敗例.csv
   整えた CSV と同じ中身を、文字コードを Shift-JIS に、購入日を「2024年4月1日」形式にしている。
 - 返却予定日の CSV（「ビュー・グラフ」で学生に配布）: static/kintone/materials/return-dates.csv
@@ -52,6 +55,7 @@ EXERCISE_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-impor
 FAILING_CSV = MATERIALS_DIR / "equipment-import_失敗例.csv"
 RETURN_DATES_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "return-dates.csv"
 REIMPORT_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-reimport.csv"
+LOCATIONS_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "locations.csv"
 LEDGER_XLSX = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-ledger.xlsx"
 CLEAN_CSV = REPO_ROOT / "static" / "kintone" / "materials" / "equipment-clean.csv"
 DEMO_LEDGER_FILENAMES = [
@@ -90,6 +94,17 @@ STORAGE_BY_CATEGORY = {
     "スポーツ用品": ["体育館倉庫", "第二体育館用具庫", "部室棟A"],
     "楽器": ["音楽室倉庫", "部室棟B"],
     "備品": ["会議室ロッカー", "部室棟1F倉庫", "部室棟A"],
+}
+
+# 保管場所アプリのレコード: 場所名 → (建物, 開いている時間)。場所名は STORAGE_BY_CATEGORY と同じ書き方にする
+LOCATIONS = {
+    "体育館倉庫": ("体育館", "平日 8:30〜19:00"),
+    "第二体育館用具庫": ("第二体育館", "平日 8:30〜19:00"),
+    "部室棟A": ("部室棟", "毎日 7:00〜21:00"),
+    "部室棟B": ("部室棟", "毎日 7:00〜21:00"),
+    "部室棟1F倉庫": ("部室棟", "平日 9:00〜17:00"),
+    "音楽室倉庫": ("本館3階", "平日 8:30〜18:00"),
+    "会議室ロッカー": ("本館2階", "平日 9:00〜17:00"),
 }
 
 # 良好が多めになるよう重み付けする
@@ -246,6 +261,18 @@ def write_ledgers(dirty_rows):
         print(f"生成しました: {MATERIALS_DIR / filename}")
 
 
+def write_locations_csv():
+    used = {loc for locs in STORAGE_BY_CATEGORY.values() for loc in locs}
+    assert used == set(LOCATIONS), "保管場所の場所名が STORAGE_BY_CATEGORY と合っていない"
+    LOCATIONS_CSV.parent.mkdir(parents=True, exist_ok=True)
+    with open(LOCATIONS_CSV, "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["場所名", "建物", "開いている時間"])
+        for name, (building, hours) in LOCATIONS.items():
+            writer.writerow([name, building, hours])
+    print(f"生成しました: {LOCATIONS_CSV}")
+
+
 def write_csv(path, rows, encoding, format_date):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding=encoding, newline="") as f:
@@ -309,6 +336,7 @@ def main():
     write_csv(FAILING_CSV, rows, "shift_jis", lambda d: f"{d.year}年{d.month}月{d.day}日")
     write_return_dates_csv(rows, args.lesson_date)
     write_reimport_csv(rows)
+    write_locations_csv()
 
 
 if __name__ == "__main__":

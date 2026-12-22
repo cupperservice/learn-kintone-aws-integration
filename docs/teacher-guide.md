@@ -50,7 +50,7 @@ title: 教員向け導入ガイド
 | JavaScript カスタマイズ編 | [JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md) | [開発者ツールと VS Code](./javascript/01-setup/index.md) |
 | JavaScript カスタマイズ編 | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) | [JavaScript の基礎（文法）](./javascript/02-basics-syntax/index.md) |
 | JavaScript カスタマイズ編 | [カスタマイズ入門（イベント）](./javascript/04-events/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
-| JavaScript カスタマイズ編 | [自動入力・入力チェック](./javascript/05-auto-input/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[プロセス管理](./basic/08-process-management/index.md)<br />[ルックアップ・関連レコード](./basic/09-lookup/index.md)<br />[アクセス権](./basic/07-permissions/index.md) |
+| JavaScript カスタマイズ編 | [自動入力・入力チェック](./javascript/05-auto-input/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[プロセス管理](./basic/08-process-management/index.md)<br />[アクセス権](./basic/07-permissions/index.md) |
 | JavaScript カスタマイズ編 | [UI カスタマイズ](./javascript/06-ui/index.md) | [カスタマイズ入門（イベント）](./javascript/04-events/index.md)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
 | REST API・AWS連携編 | [REST API](./aws/01-rest-api/index.md) | [JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md)<br />[開発者ツールと VS Code](./javascript/01-setup/index.md)<br />[データの作り直し](./basic/14-data-rebuild/index.md) |
 | REST API・AWS連携編 | [Node.js で一括登録](./aws/02-nodejs/index.md) | [REST API](./aws/01-rest-api/index.md)<br />[JavaScript の基礎（関数・配列・JSON・非同期処理）](./javascript/03-basics-async/index.md) |
